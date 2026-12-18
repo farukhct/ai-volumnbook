@@ -91,6 +91,7 @@ class DatabaseService {
         const dDate = (r.DraftDate || '').toLowerCase();
         const fDate = (r.FinalDate || '').toLowerCase();
         const sDate = (r.SendToSectionDate || '').toLowerCase();
+        const resultStr = (r.Result || '').toLowerCase();
         const remarksStr = (r.Remarks || '').toLowerCase();
 
         return (
@@ -101,6 +102,7 @@ class DatabaseService {
           dDate.includes(term) ||
           fDate.includes(term) ||
           sDate.includes(term) ||
+          resultStr.includes(term) ||
           remarksStr.includes(term)
         );
       });
@@ -143,6 +145,11 @@ class DatabaseService {
     }
     if (filters.sendToSectionDateTo) {
       result = result.filter((r) => r.SendToSectionDate && r.SendToSectionDate <= filters.sendToSectionDateTo!);
+    }
+
+    if (filters.resultKeyword && filters.resultKeyword.trim() !== '') {
+      const term = filters.resultKeyword.trim().toLowerCase();
+      result = result.filter((r) => (r.Result || '').toLowerCase().includes(term));
     }
 
     if (filters.remarksKeyword && filters.remarksKeyword.trim() !== '') {
@@ -190,6 +197,7 @@ class DatabaseService {
       DraftDate: input.DraftDate || null,
       FinalDate: input.FinalDate || null,
       SendToSectionDate: input.SendToSectionDate || null,
+      Result: input.Result ? input.Result.trim() : null,
       Remarks: input.Remarks ? input.Remarks.trim() : null,
       CreatedAt: nowIso,
       UpdatedAt: null,
@@ -228,6 +236,7 @@ class DatabaseService {
       DraftDate: updates.DraftDate !== undefined ? updates.DraftDate : current.DraftDate,
       FinalDate: updates.FinalDate !== undefined ? updates.FinalDate : current.FinalDate,
       SendToSectionDate: updates.SendToSectionDate !== undefined ? updates.SendToSectionDate : current.SendToSectionDate,
+      Result: updates.Result !== undefined ? (updates.Result ? updates.Result.trim() : null) : (current.Result ?? null),
       Remarks: updates.Remarks !== undefined ? (updates.Remarks ? updates.Remarks.trim() : null) : current.Remarks,
       UpdatedAt: new Date().toISOString(),
     };
@@ -477,6 +486,7 @@ class DatabaseService {
           DraftDate: row.draftDate || null,
           FinalDate: row.finalDate || null,
           SendToSectionDate: row.sendToSectionDate || null,
+          Result: row.result ? row.result.trim() : null,
           Remarks: row.remarks ? row.remarks.trim() : null,
           CreatedAt: nowIso,
           UpdatedAt: null,
@@ -535,6 +545,7 @@ class DatabaseService {
           DraftDate: row.draftDate || null,
           FinalDate: row.finalDate || null,
           SendToSectionDate: row.sendToSectionDate || null,
+          Result: row.result ? row.result.trim() : null,
           Remarks: row.remarks ? row.remarks.trim() : null,
           CreatedAt: nowIso,
           UpdatedAt: null,
@@ -572,6 +583,7 @@ class DatabaseService {
           if (row.draftDate) existing.DraftDate = row.draftDate;
           if (row.finalDate) existing.FinalDate = row.finalDate;
           if (row.sendToSectionDate) existing.SendToSectionDate = row.sendToSectionDate;
+          if (row.result) existing.Result = row.result.trim();
           if (row.remarks) existing.Remarks = row.remarks.trim();
           existing.UpdatedAt = nowIso;
           updatedCount++;
@@ -597,6 +609,7 @@ class DatabaseService {
             DraftDate: row.draftDate || null,
             FinalDate: row.finalDate || null,
             SendToSectionDate: row.sendToSectionDate || null,
+            Result: row.result ? row.result.trim() : null,
             Remarks: row.remarks ? row.remarks.trim() : null,
             CreatedAt: nowIso,
             UpdatedAt: null,

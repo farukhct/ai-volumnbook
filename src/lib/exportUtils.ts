@@ -93,13 +93,14 @@ export async function exportToPdf(records: VolumeRecord[], options: ExportReport
       formatToDisplayDate(r.DraftDate) || '—',
       formatToDisplayDate(r.FinalDate) || '—',
       formatToDisplayDate(r.SendToSectionDate) || '—',
+      r.Result || '—',
       r.Remarks || '',
       r.JusticeName || '—',
     ]);
 
     autoTable(doc, {
       startY: 38,
-      head: [['Sl', 'Case No', 'Judgement Date', 'Draft Date', 'Final Date', 'Sent to Section', 'Remarks', 'Justice Name']],
+      head: [['Sl', 'Case No', 'Judgement Date', 'Draft Date', 'Final Date', 'Sent to Section', 'Result', 'Remarks', 'Justice Name']],
       body: tableData,
       theme: 'grid',
       headStyles: {
@@ -118,13 +119,14 @@ export async function exportToPdf(records: VolumeRecord[], options: ExportReport
       },
       columnStyles: {
         0: { cellWidth: 10, halign: 'center' },
-        1: { cellWidth: 28, fontStyle: 'bold' },
-        2: { cellWidth: 24, halign: 'center' },
-        3: { cellWidth: 24, halign: 'center' },
-        4: { cellWidth: 24, halign: 'center' },
-        5: { cellWidth: 26, halign: 'center' },
-        6: { cellWidth: 'auto' },
-        7: { cellWidth: 32 },
+        1: { cellWidth: 26, fontStyle: 'bold' },
+        2: { cellWidth: 22, halign: 'center' },
+        3: { cellWidth: 22, halign: 'center' },
+        4: { cellWidth: 22, halign: 'center' },
+        5: { cellWidth: 24, halign: 'center' },
+        6: { cellWidth: 24 },
+        7: { cellWidth: 'auto' },
+        8: { cellWidth: 30 },
       },
       didDrawPage: (data) => {
         // Footer on each page
@@ -174,37 +176,42 @@ export async function exportToDocx(records: VolumeRecord[], options: ExportRepor
             children: [new Paragraph({ children: [new TextRun({ text: 'Sl', bold: true, color: 'FFFFFF' })] })],
           }),
           new TableCell({
-            width: { size: 16, type: WidthType.PERCENTAGE },
+            width: { size: 15, type: WidthType.PERCENTAGE },
             shading: { fill: '1E3A8A' },
             children: [new Paragraph({ children: [new TextRun({ text: 'Case No', bold: true, color: 'FFFFFF' })] })],
           }),
           new TableCell({
-            width: { size: 12, type: WidthType.PERCENTAGE },
+            width: { size: 11, type: WidthType.PERCENTAGE },
             shading: { fill: '1E3A8A' },
             children: [new Paragraph({ children: [new TextRun({ text: 'Judgement Date', bold: true, color: 'FFFFFF' })] })],
           }),
           new TableCell({
-            width: { size: 12, type: WidthType.PERCENTAGE },
+            width: { size: 11, type: WidthType.PERCENTAGE },
             shading: { fill: '1E3A8A' },
             children: [new Paragraph({ children: [new TextRun({ text: 'Draft Date', bold: true, color: 'FFFFFF' })] })],
           }),
           new TableCell({
-            width: { size: 12, type: WidthType.PERCENTAGE },
+            width: { size: 11, type: WidthType.PERCENTAGE },
             shading: { fill: '1E3A8A' },
             children: [new Paragraph({ children: [new TextRun({ text: 'Final Date', bold: true, color: 'FFFFFF' })] })],
           }),
           new TableCell({
-            width: { size: 13, type: WidthType.PERCENTAGE },
+            width: { size: 11, type: WidthType.PERCENTAGE },
             shading: { fill: '1E3A8A' },
             children: [new Paragraph({ children: [new TextRun({ text: 'Sent to Section', bold: true, color: 'FFFFFF' })] })],
           }),
           new TableCell({
-            width: { size: 13, type: WidthType.PERCENTAGE },
+            width: { size: 10, type: WidthType.PERCENTAGE },
+            shading: { fill: '1E3A8A' },
+            children: [new Paragraph({ children: [new TextRun({ text: 'Result', bold: true, color: 'FFFFFF' })] })],
+          }),
+          new TableCell({
+            width: { size: 11, type: WidthType.PERCENTAGE },
             shading: { fill: '1E3A8A' },
             children: [new Paragraph({ children: [new TextRun({ text: 'Remarks', bold: true, color: 'FFFFFF' })] })],
           }),
           new TableCell({
-            width: { size: 16, type: WidthType.PERCENTAGE },
+            width: { size: 14, type: WidthType.PERCENTAGE },
             shading: { fill: '1E3A8A' },
             children: [new Paragraph({ children: [new TextRun({ text: 'Justice Name', bold: true, color: 'FFFFFF' })] })],
           }),
@@ -237,6 +244,10 @@ export async function exportToDocx(records: VolumeRecord[], options: ExportRepor
             new TableCell({
               shading: { fill: bg },
               children: [new Paragraph(formatToDisplayDate(r.SendToSectionDate) || '—')],
+            }),
+            new TableCell({
+              shading: { fill: bg },
+              children: [new Paragraph(r.Result || '—')],
             }),
             new TableCell({
               shading: { fill: bg },
@@ -350,7 +361,7 @@ export async function exportToExcel(records: VolumeRecord[], format: 'xls' | 'xl
       [`Total Records: ${records.length}`],
       [], // blank line
       // Table Header
-      ['Serial No', 'Case No', 'Judgement Date', 'Draft Date', 'Final Date', 'Sent to Section Date', 'Remarks', 'Justice Name', 'Created At'],
+      ['Serial No', 'Case No', 'Judgement Date', 'Draft Date', 'Final Date', 'Sent to Section Date', 'Result', 'Remarks', 'Justice Name', 'Created At'],
       // Records
       ...records.map((r) => [
         r.SerialNo,
@@ -359,6 +370,7 @@ export async function exportToExcel(records: VolumeRecord[], format: 'xls' | 'xl
         formatToDisplayDate(r.DraftDate) || '',
         formatToDisplayDate(r.FinalDate) || '',
         formatToDisplayDate(r.SendToSectionDate) || '',
+        r.Result || '',
         r.Remarks || '',
         r.JusticeName || '',
         formatFullDateTime(new Date(r.CreatedAt)),
@@ -375,6 +387,7 @@ export async function exportToExcel(records: VolumeRecord[], format: 'xls' | 'xl
       { wch: 16 }, // Draft Date
       { wch: 16 }, // Final Date
       { wch: 22 }, // Sent To Section Date
+      { wch: 20 }, // Result
       { wch: 40 }, // Remarks
       { wch: 25 }, // Justice Name
       { wch: 22 }, // Created At

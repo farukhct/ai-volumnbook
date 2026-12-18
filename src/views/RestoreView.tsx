@@ -115,7 +115,7 @@ export const RestoreView: React.FC<RestoreViewProps> = ({ onNavigate, onRestoreC
 
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <div className="pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="pb-4 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
           <RotateCcw className="w-5 h-5 text-amber-600 dark:text-amber-400" />
           Restore Database
@@ -125,7 +125,7 @@ export const RestoreView: React.FC<RestoreViewProps> = ({ onNavigate, onRestoreC
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-6 space-y-6">
+      <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-6 space-y-6">
         {/* Warning Banner */}
         <div className="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-lg flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
@@ -152,9 +152,9 @@ export const RestoreView: React.FC<RestoreViewProps> = ({ onNavigate, onRestoreC
 
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 rounded-lg p-8 text-center cursor-pointer transition-colors bg-slate-50/50 dark:bg-slate-900/50"
+            className="border-2 border-dashed border-[#cbd5cf] dark:border-[#2a4237] hover:border-[#006a4e] dark:hover:border-emerald-400 rounded-xl p-8 text-center cursor-pointer transition-colors bg-[#f8fbf9] dark:bg-[#0e1915]"
           >
-            <Upload className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+            <Upload className="w-8 h-8 text-[#006a4e] dark:text-emerald-400 mx-auto mb-2" />
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 block">
               {selectedFile ? selectedFile.name : 'Click to browse for backup file'}
             </span>
@@ -166,14 +166,14 @@ export const RestoreView: React.FC<RestoreViewProps> = ({ onNavigate, onRestoreC
 
         {/* Step 2: Integrity Verification Status */}
         {previewInfo && (
-          <div className="p-4 rounded-lg border bg-slate-50 dark:bg-slate-900/80 space-y-3">
+          <div className="p-4 rounded-lg border border-[#dce6e0] dark:border-[#1f332a] bg-[#f8fbf9] dark:bg-[#0e1915] space-y-3">
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="flex items-center gap-1.5">
-                <FileCheck2 className="w-4 h-4 text-blue-500" />
+                <FileCheck2 className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />
                 SQLite Integrity Verification (PRAGMA integrity_check)
               </span>
               {previewInfo.valid ? (
-                <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                <span className="text-[#006a4e] dark:text-emerald-400 flex items-center gap-1">
                   <ShieldCheck className="w-4 h-4" /> Integrity Validated (PASS)
                 </span>
               ) : (
@@ -205,7 +205,7 @@ export const RestoreView: React.FC<RestoreViewProps> = ({ onNavigate, onRestoreC
             id="safetyBackup"
             checked={createSafetyBackup}
             onChange={(e) => setCreateSafetyBackup(e.target.checked)}
-            className="rounded border-slate-300 text-blue-600 focus:ring-0"
+            className="rounded border-[#cbd5cf] text-[#006a4e] focus:ring-[#006a4e]/20 accent-[#006a4e]"
           />
           <label htmlFor="safetyBackup" className="text-xs text-slate-700 dark:text-slate-300 font-medium cursor-pointer">
             Automatically create a safety backup of my current database before restoring (Recommended)
@@ -213,15 +213,15 @@ export const RestoreView: React.FC<RestoreViewProps> = ({ onNavigate, onRestoreC
         </div>
 
         {/* Actions */}
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+        <div className="pt-4 border-t border-[#dce6e0] dark:border-[#1f332a] flex justify-end">
           <button
             onClick={handleTriggerRestore}
             disabled={!previewInfo?.valid || isRestoring}
-            className={`flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-md shadow-xs transition-all ${
+            className={`flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg shadow-xs transition-all ${
               isRestoring
                 ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white animate-pulse shadow-md cursor-wait'
                 : !previewInfo?.valid
-                ? 'bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed'
+                ? 'bg-slate-200 dark:bg-[#1a2b24] text-slate-400 dark:text-slate-500 cursor-not-allowed'
                 : 'bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white cursor-pointer hover:shadow-md'
             }`}
           >

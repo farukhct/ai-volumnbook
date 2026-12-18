@@ -11,6 +11,7 @@ export interface VolumeRecord {
   DraftDate: string | null;         // ISO format YYYY-MM-DD
   FinalDate: string | null;         // ISO format YYYY-MM-DD
   SendToSectionDate: string | null; // ISO format YYYY-MM-DD
+  Result?: string | null;           // Case Outcome / Result
   Remarks: string | null;
   JusticeName?: string | null;     // Presiding Justice / Judge Name
   CreatedAt: string;                // ISO timestamp
@@ -30,6 +31,7 @@ export interface FilterCriteria {
   finalDateTo?: string;
   sendToSectionDateFrom?: string;
   sendToSectionDateTo?: string;
+  resultKeyword?: string;
   remarksKeyword?: string;
   justiceName?: string;
 }
@@ -77,6 +79,7 @@ export interface ColumnMapping {
   draftDate: string;
   finalDate: string;
   sendToSectionDate: string;
+  result?: string;
   remarks: string;
   justiceName?: string;
 }
@@ -89,6 +92,7 @@ export interface ParsedImportRow {
   draftDate: string | null;         // ISO YYYY-MM-DD
   finalDate: string | null;         // ISO YYYY-MM-DD
   sendToSectionDate: string | null; // ISO YYYY-MM-DD
+  result?: string | null;
   remarks: string | null;
   justiceName?: string | null;
   isValid: boolean;

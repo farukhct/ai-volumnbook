@@ -254,11 +254,11 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
           placeholder={placeholder}
           disabled={disabled}
           maxLength={10}
-          className={`w-full px-3 py-2 pr-20 text-xs sm:text-sm bg-white dark:bg-slate-800 border rounded-md font-mono text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-colors focus:outline-none focus:ring-1 ${
+          className={`w-full px-3.5 py-2.5 pr-20 text-xs sm:text-sm bg-white dark:bg-[#0d1814] border rounded-lg font-mono text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-colors focus:outline-none focus:ring-2 ${
             isInvalid
-              ? 'border-red-400 focus:border-red-500 focus:ring-red-400'
-              : 'border-slate-300 dark:border-slate-600 focus:border-blue-600 dark:focus:border-blue-400 focus:ring-blue-500'
-          } ${disabled ? 'bg-slate-100 dark:bg-slate-900 cursor-not-allowed text-slate-400' : ''}`}
+              ? 'border-red-400 focus:border-red-500 focus:ring-red-400/30'
+              : 'border-[#cbd5cf] dark:border-[#243b31] focus:border-[#006a4e] dark:focus:border-emerald-400 focus:ring-[#006a4e]/20'
+          } ${disabled ? 'bg-slate-100 dark:bg-[#0b1411] cursor-not-allowed text-slate-400' : ''}`}
         />
 
         <div className="absolute right-1.5 flex items-center gap-1">
@@ -278,7 +278,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
             onClick={handleSetToday}
             title="Set today's date"
             disabled={disabled}
-            className="px-1.5 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/40 rounded transition-colors"
+            className="px-1.5 py-0.5 text-[10px] font-semibold text-[#006a4e] dark:text-emerald-400 hover:bg-[#e8f5ef] dark:hover:bg-[#172b23] rounded transition-colors"
           >
             Today
           </button>
@@ -288,10 +288,10 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
             onClick={() => !disabled && setIsCalendarOpen(!isCalendarOpen)}
             disabled={disabled}
             title="Open calendar picker"
-            className={`p-1.5 rounded transition-colors ${
+            className={`p-1.5 rounded-md transition-colors ${
               isCalendarOpen
-                ? 'bg-blue-600 text-white shadow-xs'
-                : 'text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-700'
+                ? 'bg-[#006a4e] text-white shadow-xs'
+                : 'text-slate-500 hover:text-[#006a4e] dark:text-slate-400 dark:hover:text-emerald-400 hover:bg-[#e8f5ef] dark:hover:bg-[#172b23]'
             }`}
           >
             <CalendarIcon className="w-4 h-4" />
@@ -310,15 +310,15 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
         <div
           className={`absolute top-full ${
             effectiveAlign === 'right' ? 'right-0' : 'left-0'
-          } mt-1 z-50 w-72 bg-white dark:bg-slate-900 rounded-lg shadow-2xl border border-slate-200 dark:border-slate-750 p-3.5 animate-in fade-in select-none text-slate-800 dark:text-slate-100 font-sans`}
+          } mt-1 z-50 w-72 bg-white dark:bg-[#111d18] rounded-xl shadow-2xl border border-[#dce6e0] dark:border-[#1f332a] p-3.5 animate-in fade-in select-none text-slate-800 dark:text-slate-100 font-sans`}
           style={{ minWidth: '280px' }}
         >
           {/* Calendar Header with Month/Year Navigation */}
-          <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#e5ede8] dark:border-[#1f332a]">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="p-1 rounded text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="p-1 rounded text-slate-500 hover:text-[#006a4e] dark:text-slate-400 dark:hover:text-white hover:bg-[#e8f5ef] dark:hover:bg-[#172b23]"
               title="Previous Month"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -329,7 +329,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
               <select
                 value={viewMonth}
                 onChange={(e) => setViewMonth(Number(e.target.value))}
-                className="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-none rounded px-2 py-0.5 text-xs font-semibold focus:outline-none cursor-pointer"
+                className="bg-[#f2f7f4] dark:bg-[#0d1814] text-slate-800 dark:text-slate-200 border border-[#dce6e0] dark:border-[#1f332a] rounded px-2 py-0.5 text-xs font-semibold focus:outline-none cursor-pointer"
               >
                 {MONTH_NAMES.map((m, idx) => (
                   <option key={m} value={idx}>
@@ -342,7 +342,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
               <select
                 value={viewYear}
                 onChange={(e) => setViewYear(Number(e.target.value))}
-                className="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-none rounded px-2 py-0.5 text-xs font-semibold font-mono focus:outline-none cursor-pointer"
+                className="bg-[#f2f7f4] dark:bg-[#0d1814] text-slate-800 dark:text-slate-200 border border-[#dce6e0] dark:border-[#1f332a] rounded px-2 py-0.5 text-xs font-semibold font-mono focus:outline-none cursor-pointer"
               >
                 {yearOptions.map((yr) => (
                   <option key={yr} value={yr}>
@@ -355,7 +355,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
             <button
               type="button"
               onClick={handleNextMonth}
-              className="p-1 rounded text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="p-1 rounded text-slate-500 hover:text-[#006a4e] dark:text-slate-400 dark:hover:text-white hover:bg-[#e8f5ef] dark:hover:bg-[#172b23]"
               title="Next Month"
             >
               <ChevronRight className="w-4 h-4" />
@@ -397,12 +397,12 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
                   key={`day-${dayNum}`}
                   type="button"
                   onClick={() => handleSelectDay(dayNum)}
-                  className={`py-1.5 font-mono text-xs rounded transition-colors flex items-center justify-center ${
+                  className={`py-1.5 font-mono text-xs rounded-md transition-colors flex items-center justify-center ${
                     isSelected
-                      ? 'bg-blue-600 text-white font-bold shadow-xs'
+                      ? 'bg-[#006a4e] text-white font-bold shadow-xs'
                       : isToday
-                      ? 'border border-blue-500 text-blue-600 dark:text-blue-400 font-bold bg-blue-50/50 dark:bg-blue-950/40 hover:bg-blue-100'
-                      : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200'
+                      ? 'border border-[#006a4e] text-[#006a4e] dark:text-emerald-400 font-bold bg-[#e8f5ef] dark:bg-[#172b23] hover:bg-[#d5ece1]'
+                      : 'hover:bg-[#e8f5ef] dark:hover:bg-[#172b23] text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   {dayNum}
@@ -412,7 +412,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
           </div>
 
           {/* Popover Footer: Quick Actions */}
-          <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+          <div className="mt-3 pt-2 border-t border-[#e5ede8] dark:border-[#1f332a] flex items-center justify-between text-[11px]">
             <button
               type="button"
               onClick={handleClear}
@@ -425,14 +425,14 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
               <button
                 type="button"
                 onClick={handleSetToday}
-                className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                className="font-semibold text-[#006a4e] dark:text-emerald-400 hover:underline"
               >
                 Jump to Today
               </button>
               <button
                 type="button"
                 onClick={() => setIsCalendarOpen(false)}
-                className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200"
+                className="px-2 py-0.5 rounded bg-[#f2f7f4] dark:bg-[#0d1814] text-slate-700 dark:text-slate-300 hover:bg-[#e8f5ef]"
               >
                 Close
               </button>

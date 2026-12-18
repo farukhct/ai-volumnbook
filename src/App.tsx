@@ -144,8 +144,8 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <div className={`h-screen w-screen flex flex-col bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 overflow-hidden font-sans select-none ${theme === 'dark' ? 'dark' : ''}`}>
-        {/* Top Windows Native Titlebar & Action Header */}
+      <div className={`h-screen w-screen flex flex-col bg-[#f2f7f4] dark:bg-[#0b1411] text-slate-800 dark:text-slate-100 overflow-hidden font-sans select-none ${theme === 'dark' ? 'dark' : ''}`}>
+        {/* Top Portal Header */}
         <Header
           currentModule={currentModule}
           onNavigate={handleNavigate}
@@ -168,7 +168,7 @@ export default function App() {
           />
 
           {/* Active View Container */}
-          <main className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-925 select-text custom-scrollbar">
+          <main className="flex-1 overflow-y-auto portal-canvas select-text custom-scrollbar">
             {currentModule === 'dashboard' && (
               <DashboardView onNavigate={handleNavigate} />
             )}

@@ -160,6 +160,7 @@ export function autoDetectColumnMapping(headers: string[]): ColumnMapping {
     draftDate: '',
     finalDate: '',
     sendToSectionDate: '',
+    result: '',
     remarks: '',
     serialNo: '',
   };
@@ -265,6 +266,22 @@ export function autoDetectColumnMapping(headers: string[]): ColumnMapping {
         c === 'sdate'
       ) {
         mapping.sendToSectionDate = header;
+        return;
+      }
+    }
+
+    // Result
+    if (!mapping.result) {
+      if (
+        c === 'result' ||
+        c === 'caseresult' ||
+        c === 'outcome' ||
+        c === 'verdict' ||
+        c === 'decision' ||
+        c === 'disposition' ||
+        c.includes('result')
+      ) {
+        mapping.result = header;
         return;
       }
     }
@@ -394,6 +411,10 @@ export function processImportRows(
     const rawJustice = getColVal(row, mapping.justiceName);
     const justiceName = rawJustice || null;
 
+    // Result
+    const rawResult = getColVal(row, mapping.result);
+    const result = rawResult || null;
+
     // Remarks
     const rawRemarks = getColVal(row, mapping.remarks);
     const remarks = rawRemarks || null;
@@ -407,6 +428,7 @@ export function processImportRows(
       draftDate: dDate,
       finalDate: fDate,
       sendToSectionDate: sDate,
+      result,
       remarks,
       isValid: errors.length === 0,
       errors,
@@ -425,15 +447,15 @@ export function processImportRows(
  */
 export function generateSampleCsv(): string {
   return [
-    'Serial No,Case No,Judgement Date,Draft Date,Final Date,Sent to Section,Remarks,Justice Name',
-    '1,WP/1042/2023,12-01-2024,18-01-2024,25-01-2024,30-01-2024,Full bench judgement delivered,Hon. Justice Rahman',
-    '2,CRL.A/509/2022,15-02-2024,22-02-2024,28-02-2024,05-03-2024,Appellant acquitted on merit,Hon. Justice Choudhury',
-    '3,CIVIL/782/2021,10-03-2024,20-03-2024,29-03-2024,04-04-2024,Decree drawn and sealed,Hon. Justice Ahmed',
-    '4,WP/3421/2023,05-04-2024,14-04-2024,,,Awaiting final signature & draft approval,Hon. Justice Hossain',
-    '5,TAX/88/2024,20-04-2024,,,,Judgement dictated in open court,Hon. Justice Roy',
-    '6,ARB/12/2024,02-05-2024,10-05-2024,18-05-2024,,Final award submitted for review,Hon. Justice Khan',
-    '7,CONT/441/2023,16-05-2024,24-05-2024,31-05-2024,07-06-2024,Contempt notice disposed with compliance,Hon. Justice Islam',
-    '8,MAT/910/2022,01-06-2024,12-06-2024,,,Draft prepared by research associate,Hon. Justice Begum',
+    'Serial No,Case No,Judgement Date,Draft Date,Final Date,Sent to Section,Result,Remarks,Justice Name',
+    '1,WP/1042/2023,12-01-2024,18-01-2024,25-01-2024,30-01-2024,Allowed,Full bench judgement delivered,Hon. Justice Rahman',
+    '2,CRL.A/509/2022,15-02-2024,22-02-2024,28-02-2024,05-03-2024,Acquitted,Appellant acquitted on merit,Hon. Justice Choudhury',
+    '3,CIVIL/782/2021,10-03-2024,20-03-2024,29-03-2024,04-04-2024,Decreed,Decree drawn and sealed,Hon. Justice Ahmed',
+    '4,WP/3421/2023,05-04-2024,14-04-2024,,,Rule Absolute,Awaiting final signature & draft approval,Hon. Justice Hossain',
+    '5,TAX/88/2024,20-04-2024,,,,Dismissed,Judgement dictated in open court,Hon. Justice Roy',
+    '6,ARB/12/2024,02-05-2024,10-05-2024,18-05-2024,,Disposed of,Final award submitted for review,Hon. Justice Khan',
+    '7,CONT/441/2023,16-05-2024,24-05-2024,31-05-2024,07-06-2024,Disposed of,Contempt notice disposed with compliance,Hon. Justice Islam',
+    '8,MAT/910/2022,01-06-2024,12-06-2024,,,Pending Final,Draft prepared by research associate,Hon. Justice Begum',
   ].join('\r\n');
 }
 
@@ -466,6 +488,7 @@ export function exportRecordsToCsv(records: VolumeRecord[], customFilename?: str
     'Draft Date',
     'Final Date',
     'Sent to Section',
+    'Result',
     'Remarks',
     'Justice Name',
   ];
@@ -480,6 +503,7 @@ export function exportRecordsToCsv(records: VolumeRecord[], customFilename?: str
       escapeCsv(formatToDisplayDate(r.DraftDate)),
       escapeCsv(formatToDisplayDate(r.FinalDate)),
       escapeCsv(formatToDisplayDate(r.SendToSectionDate)),
+      escapeCsv(r.Result || ''),
       escapeCsv(r.Remarks || ''),
       escapeCsv(r.JusticeName || ''),
     ];

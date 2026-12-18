@@ -94,6 +94,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
           (r.DraftDate && r.DraftDate.toLowerCase().includes(term)) ||
           (r.FinalDate && r.FinalDate.toLowerCase().includes(term)) ||
           (r.SendToSectionDate && r.SendToSectionDate.toLowerCase().includes(term)) ||
+          (r.Result && r.Result.toLowerCase().includes(term)) ||
           (r.Remarks && r.Remarks.toLowerCase().includes(term))
       );
     }
@@ -209,10 +210,10 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-4">
       {/* Top Banner & Action Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <TableProperties className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <TableProperties className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
             All Volume Records
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -222,35 +223,35 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Export Dropdown / Buttons */}
-          <div className="flex items-center rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-0.5 text-xs">
+          <div className="flex items-center rounded-lg border border-[#cbd5cf] dark:border-[#2a4237] bg-white dark:bg-[#111d18] p-0.5 text-xs">
             <button
               onClick={handleExportCsv}
               title="Export as CSV (.csv)"
-              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors font-medium"
+              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-[#006a4e] dark:hover:text-emerald-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded transition-colors font-medium"
             >
               CSV
             </button>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
+            <span className="text-[#dce6e0] dark:text-[#1f332a]">|</span>
             <button
               onClick={handleExportPdf}
               title="Export as PDF"
-              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors"
+              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-[#006a4e] dark:hover:text-emerald-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded transition-colors"
             >
               PDF
             </button>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
+            <span className="text-[#dce6e0] dark:text-[#1f332a]">|</span>
             <button
               onClick={handleExportDocx}
               title="Export as Word (.docx)"
-              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors"
+              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-[#006a4e] dark:hover:text-emerald-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded transition-colors"
             >
               DOCX
             </button>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
+            <span className="text-[#dce6e0] dark:text-[#1f332a]">|</span>
             <button
               onClick={() => handleExportExcel('xls')}
               title="Export as Excel (.xls)"
-              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-700 rounded transition-colors"
+              className="px-2 py-1 text-slate-700 dark:text-slate-300 hover:text-[#006a4e] dark:hover:text-emerald-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded transition-colors"
             >
               XLS
             </button>
@@ -259,16 +260,16 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
           {/* Import CSV Button */}
           <button
             onClick={() => onNavigate('import')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-md transition-colors shadow-2xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg transition-colors shadow-2xs"
             title="Import data from CSV file"
           >
-            <Upload className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            <Upload className="w-3.5 h-3.5 text-[#006a4e] dark:text-emerald-400" />
             <span>Import CSV</span>
           </button>
 
           <button
             onClick={() => onNavigate('print')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-md transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg transition-colors"
           >
             <Printer className="w-3.5 h-3.5 text-slate-500" />
             <span>Print View</span>
@@ -276,7 +277,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
           <button
             onClick={() => onNavigate('new-entry')}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-xs transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#006a4e] hover:bg-[#00523c] rounded-lg shadow-xs transition-colors"
           >
             <PlusCircle className="w-4 h-4" />
             <span>+ New Entry</span>
@@ -285,7 +286,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
       </div>
 
       {/* Search & Page Size Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-800/80 p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-[#111d18] p-3 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)]">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
           <input
@@ -295,8 +296,8 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            placeholder="Quick search serial, case, dates, remarks..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+            placeholder="Quick search serial, case, dates, result, remarks..."
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20"
           />
           {searchTerm && (
             <button
@@ -317,7 +318,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none"
+              className="bg-white dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#006a4e]"
             >
               <option value={10}>10</option>
               <option value={15}>15</option>
@@ -334,18 +335,18 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
       </div>
 
       {/* Main Table Grid */}
-      <div className="bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center flex flex-col items-center justify-center space-y-4">
             <div className="relative flex items-center justify-center w-16 h-16">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-20" />
-              <div className="relative p-3.5 bg-blue-50 dark:bg-blue-950/60 rounded-full border border-blue-200 dark:border-blue-800">
-                <Database className="w-7 h-7 text-blue-600 dark:text-blue-400 animate-pulse" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-20" />
+              <div className="relative p-3.5 bg-[#e8f5ef] dark:bg-emerald-950/60 rounded-full border border-[#b7dccb] dark:border-emerald-800">
+                <Database className="w-7 h-7 text-[#006a4e] dark:text-emerald-400 animate-pulse" />
               </div>
             </div>
             <div>
               <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2">
-                <Loader2 className="w-4 h-4 text-blue-500 animate-spin" />
+                <Loader2 className="w-4 h-4 text-[#006a4e] dark:text-emerald-400 animate-spin" />
                 <span>Reading Volume Records from SQLite...</span>
               </h3>
               <p className="text-xs text-slate-400 mt-1">
@@ -354,9 +355,9 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
             </div>
             {/* Animated shimmer skeleton rows */}
             <div className="w-full max-w-xl space-y-2 pt-2">
-              <div className="h-6 w-full bg-slate-100 dark:bg-slate-700/50 rounded animate-pulse" />
-              <div className="h-6 w-full bg-slate-100 dark:bg-slate-700/40 rounded animate-pulse" />
-              <div className="h-6 w-full bg-slate-100 dark:bg-slate-700/30 rounded animate-pulse" />
+              <div className="h-6 w-full bg-[#ebf2ee] dark:bg-[#15241e] rounded animate-pulse" />
+              <div className="h-6 w-full bg-[#ebf2ee] dark:bg-[#15241e] rounded animate-pulse" />
+              <div className="h-6 w-full bg-[#ebf2ee] dark:bg-[#15241e] rounded animate-pulse" />
             </div>
           </div>
         ) : paginatedRecords.length === 0 ? (
@@ -369,7 +370,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
             {!searchTerm && (
               <button
                 onClick={() => onNavigate('new-entry')}
-                className="mt-4 flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md transition-colors"
+                className="mt-4 flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-[#006a4e] hover:bg-[#00523c] rounded-lg transition-colors"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>+ New Entry</span>
@@ -380,20 +381,20 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
           <div className="overflow-x-auto max-h-[600px] overflow-y-auto">
             <table className="w-full text-left text-xs border-collapse">
               {/* Sticky Table Header */}
-              <thead className="bg-slate-100 dark:bg-slate-900 sticky top-0 z-10 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold select-none">
+              <thead className="bg-[#f4f8f6] dark:bg-[#0e1915] sticky top-0 z-10 border-b border-[#dce6e0] dark:border-[#1f332a] text-slate-600 dark:text-slate-300 font-semibold select-none">
                 <tr>
                   <th className="py-2.5 px-3 w-10 text-center">
                     <input
                       type="checkbox"
                       checked={selectedIds.size === paginatedRecords.length && paginatedRecords.length > 0}
                       onChange={toggleSelectAll}
-                      className="rounded border-slate-300 text-blue-600 focus:ring-0"
+                      className="rounded border-[#cbd5cf] text-[#006a4e] accent-[#006a4e] focus:ring-0"
                     />
                   </th>
 
                   <th
                     onClick={() => handleSort('SerialNo')}
-                    className="py-2.5 px-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors w-20 text-center"
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors w-20 text-center"
                   >
                     <div className="flex items-center justify-center gap-1">
                       <span>Serial No</span>
@@ -403,7 +404,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
                   <th
                     onClick={() => handleSort('CaseNo')}
-                    className="py-2.5 px-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors min-w-[130px]"
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors min-w-[130px]"
                   >
                     <div className="flex items-center gap-1">
                       <span>Case No</span>
@@ -413,7 +414,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
                   <th
                     onClick={() => handleSort('JudgementDate')}
-                    className="py-2.5 px-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-center w-32"
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors text-center w-32"
                   >
                     <div className="flex items-center justify-center gap-1">
                       <span>Judgement Date</span>
@@ -423,7 +424,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
                   <th
                     onClick={() => handleSort('DraftDate')}
-                    className="py-2.5 px-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-center w-32"
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors text-center w-32"
                   >
                     <div className="flex items-center justify-center gap-1">
                       <span>Draft Date</span>
@@ -433,7 +434,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
                   <th
                     onClick={() => handleSort('FinalDate')}
-                    className="py-2.5 px-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-center w-32"
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors text-center w-32"
                   >
                     <div className="flex items-center justify-center gap-1">
                       <span>Final Date</span>
@@ -443,10 +444,20 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
                   <th
                     onClick={() => handleSort('SendToSectionDate')}
-                    className="py-2.5 px-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-center w-36"
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors text-center w-36"
                   >
                     <div className="flex items-center justify-center gap-1">
                       <span>Sent to Section</span>
+                      <ArrowUpDown className="w-3 h-3 text-slate-400" />
+                    </div>
+                  </th>
+
+                  <th
+                    onClick={() => handleSort('Result')}
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors min-w-[120px]"
+                  >
+                    <div className="flex items-center gap-1">
+                      <span>Result</span>
                       <ArrowUpDown className="w-3 h-3 text-slate-400" />
                     </div>
                   </th>
@@ -455,7 +466,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
                   <th
                     onClick={() => handleSort('JusticeName')}
-                    className="py-2.5 px-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors min-w-[140px]"
+                    className="py-2.5 px-3 cursor-pointer hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors min-w-[140px]"
                   >
                     <div className="flex items-center gap-1">
                       <span>Justice Name</span>
@@ -463,22 +474,22 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                     </div>
                   </th>
 
-                  <th className="py-2.5 px-3 text-center w-36 sticky right-0 bg-slate-100 dark:bg-slate-900 shadow-xs">
+                  <th className="py-2.5 px-3 text-center w-36 sticky right-0 bg-[#f4f8f6] dark:bg-[#0e1915] shadow-xs">
                     Actions
                   </th>
                 </tr>
               </thead>
 
               {/* Table Body */}
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-750 text-slate-700 dark:text-slate-200">
+              <tbody className="divide-y divide-[#ebf2ee] dark:divide-[#1a2b24] text-slate-700 dark:text-slate-200">
                 {paginatedRecords.map((r) => {
                   const isSelected = selectedIds.has(r.Id);
 
                   return (
                     <tr
                       key={r.Id}
-                      className={`hover:bg-blue-50/50 dark:hover:bg-blue-950/20 transition-colors ${
-                        isSelected ? 'bg-blue-50/80 dark:bg-blue-900/30' : ''
+                      className={`hover:bg-[#e8f5ef]/60 dark:hover:bg-[#152820] transition-colors ${
+                        isSelected ? 'bg-[#e8f5ef] dark:bg-[#152d23]' : ''
                       }`}
                     >
                       <td className="py-2 px-3 text-center">
@@ -486,7 +497,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelectOne(r.Id)}
-                          className="rounded border-slate-300 text-blue-600 focus:ring-0"
+                          className="rounded border-[#cbd5cf] text-[#006a4e] accent-[#006a4e] focus:ring-0"
                         />
                       </td>
 
@@ -494,7 +505,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                         {r.SerialNo}
                       </td>
 
-                      <td className="py-2 px-3 font-semibold text-blue-600 dark:text-blue-400 whitespace-nowrap">
+                      <td className="py-2 px-3 font-semibold text-[#006a4e] dark:text-emerald-400 whitespace-nowrap">
                         {r.CaseNo}
                       </td>
 
@@ -514,6 +525,10 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                         {formatToDisplayDate(r.SendToSectionDate) || '—'}
                       </td>
 
+                      <td className="py-2 px-3 text-slate-700 dark:text-slate-200 font-medium whitespace-nowrap" title={r.Result || ''}>
+                        {r.Result || '—'}
+                      </td>
+
                       <td className="py-2 px-3 text-slate-500 dark:text-slate-400 max-w-xs truncate" title={r.Remarks || ''}>
                         {r.Remarks || '—'}
                       </td>
@@ -523,12 +538,12 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                       </td>
 
                       {/* Row Actions */}
-                      <td className="py-2 px-3 text-center whitespace-nowrap sticky right-0 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xs">
+                      <td className="py-2 px-3 text-center whitespace-nowrap sticky right-0 bg-white/95 dark:bg-[#111d18]/95 backdrop-blur-xs">
                         <div className="flex items-center justify-center gap-1">
                           <button
                             onClick={() => setViewingRecord(r)}
                             title="View Record Details"
-                            className="p-1 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 rounded transition-colors"
+                            className="p-1 text-slate-400 hover:text-[#006a4e] dark:hover:text-emerald-400 rounded transition-colors"
                           >
                             <Eye className="w-3.5 h-3.5" />
                           </button>
@@ -544,7 +559,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                           <button
                             onClick={() => handlePrintSingleRecord(r)}
                             title="Print Record"
-                            className="p-1 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded transition-colors"
+                            className="p-1 text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 rounded transition-colors"
                           >
                             <Printer className="w-3.5 h-3.5" />
                           </button>
@@ -568,7 +583,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
 
         {/* Pagination Bar */}
         {processedRecords.length > 0 && (
-          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+          <div className="px-4 py-3 bg-[#f8fbf9] dark:bg-[#0e1915] border-t border-[#dce6e0] dark:border-[#1f332a] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
             <span className="text-slate-500 dark:text-slate-400">
               Showing {(currentPage - 1) * pageSize + 1} to{' '}
               {Math.min(currentPage * pageSize, processedRecords.length)} of {processedRecords.length} records
@@ -578,7 +593,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
               <button
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 rounded transition-colors"
+                className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] disabled:opacity-40 rounded-lg transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -590,7 +605,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
               <button
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 rounded transition-colors"
+                className="p-1.5 text-slate-600 dark:text-slate-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] disabled:opacity-40 rounded-lg transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -602,10 +617,10 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
       {/* VIEW DETAIL MODAL */}
       {viewingRecord && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-lg shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="w-full max-w-lg bg-white dark:bg-[#111d18] rounded-xl shadow-[0_12px_36px_rgba(0,70,48,0.16)] border border-[#dce6e0] dark:border-[#1f332a] overflow-hidden">
+            <div className="px-5 py-3.5 bg-[#f8fbf9] dark:bg-[#0e1915] border-b border-[#dce6e0] dark:border-[#1f332a] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <FileText className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   Volume Record Details #{viewingRecord.SerialNo}
                 </h3>
@@ -619,7 +634,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
             </div>
 
             <div className="p-5 space-y-4 text-xs">
-              <div className="grid grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-800/50 p-3 rounded border border-slate-200 dark:border-slate-750">
+              <div className="grid grid-cols-3 gap-3 bg-[#f4f8f6] dark:bg-[#0e1915] p-3 rounded-lg border border-[#dce6e0] dark:border-[#1f332a]">
                 <div>
                   <span className="text-[10px] text-slate-400 font-semibold block uppercase">Serial No</span>
                   <span className="text-sm font-bold font-mono text-slate-800 dark:text-slate-100">
@@ -628,7 +643,7 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-400 font-semibold block uppercase">Case No</span>
-                  <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                  <span className="text-sm font-bold text-[#006a4e] dark:text-emerald-400">
                     {viewingRecord.CaseNo}
                   </span>
                 </div>
@@ -641,25 +656,25 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-2.5 rounded border border-slate-200 dark:border-slate-800">
+                <div className="p-2.5 rounded-lg border border-[#dce6e0] dark:border-[#1f332a]">
                   <span className="text-[10px] text-slate-400 font-semibold block uppercase">Judgement Date</span>
                   <span className="font-mono text-slate-700 dark:text-slate-200">
                     {formatToDisplayDate(viewingRecord.JudgementDate) || 'Not recorded'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded border border-slate-200 dark:border-slate-800">
+                <div className="p-2.5 rounded-lg border border-[#dce6e0] dark:border-[#1f332a]">
                   <span className="text-[10px] text-slate-400 font-semibold block uppercase">Draft Date</span>
                   <span className="font-mono text-slate-700 dark:text-slate-200">
                     {formatToDisplayDate(viewingRecord.DraftDate) || 'Not recorded'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded border border-slate-200 dark:border-slate-800">
+                <div className="p-2.5 rounded-lg border border-[#dce6e0] dark:border-[#1f332a]">
                   <span className="text-[10px] text-slate-400 font-semibold block uppercase">Final Date</span>
                   <span className="font-mono text-slate-700 dark:text-slate-200">
                     {formatToDisplayDate(viewingRecord.FinalDate) || 'Not recorded'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded border border-slate-200 dark:border-slate-800">
+                <div className="p-2.5 rounded-lg border border-[#dce6e0] dark:border-[#1f332a]">
                   <span className="text-[10px] text-slate-400 font-semibold block uppercase">Send To Section Date</span>
                   <span className="font-mono text-slate-700 dark:text-slate-200">
                     {formatToDisplayDate(viewingRecord.SendToSectionDate) || 'Not recorded'}
@@ -668,31 +683,38 @@ export const AllRecordsView: React.FC<AllRecordsViewProps> = ({ onNavigate, onPr
               </div>
 
               <div>
+                <span className="text-[10px] text-slate-400 font-semibold block uppercase mb-1">Result</span>
+                <p className="p-2.5 bg-[#f4f8f6] dark:bg-[#0e1915] rounded-lg border border-[#dce6e0] dark:border-[#1f332a] text-slate-800 dark:text-slate-200 font-medium">
+                  {viewingRecord.Result || 'Not recorded.'}
+                </p>
+              </div>
+
+              <div>
                 <span className="text-[10px] text-slate-400 font-semibold block uppercase mb-1">Remarks</span>
-                <p className="p-3 bg-slate-50 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 whitespace-pre-wrap min-h-[60px]">
+                <p className="p-3 bg-[#f4f8f6] dark:bg-[#0e1915] rounded-lg border border-[#dce6e0] dark:border-[#1f332a] text-slate-700 dark:text-slate-300 whitespace-pre-wrap min-h-[60px]">
                   {viewingRecord.Remarks || 'No remarks recorded.'}
                 </p>
               </div>
 
-              <div className="pt-2 text-[10px] text-slate-400 border-t border-slate-100 dark:border-slate-800 flex justify-between">
+              <div className="pt-2 text-[10px] text-slate-400 border-t border-[#dce6e0] dark:border-[#1f332a] flex justify-between">
                 <span>Created: {new Date(viewingRecord.CreatedAt).toLocaleString()}</span>
                 {viewingRecord.UpdatedAt && <span>Updated: {new Date(viewingRecord.UpdatedAt).toLocaleString()}</span>}
               </div>
             </div>
 
-            <div className="px-5 py-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+            <div className="px-5 py-3 bg-[#f8fbf9] dark:bg-[#0e1915] border-t border-[#dce6e0] dark:border-[#1f332a] flex justify-end gap-2">
               <button
                 onClick={() => {
                   handlePrintSingleRecord(viewingRecord);
                   setViewingRecord(null);
                 }}
-                className="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50"
+                className="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25]"
               >
                 Print Record
               </button>
               <button
                 onClick={() => setViewingRecord(null)}
-                className="px-4 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md"
+                className="px-4 py-1.5 text-xs font-semibold text-white bg-[#006a4e] hover:bg-[#00523c] rounded-lg"
               >
                 Close
               </button>

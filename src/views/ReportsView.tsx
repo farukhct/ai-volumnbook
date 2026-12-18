@@ -231,10 +231,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <FileText className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
             Official Reporting Module
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -247,7 +247,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
           <button
             onClick={handlePrint}
             disabled={isGenerating}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-md shadow-xs transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#006a4e] hover:bg-[#00523c] disabled:opacity-50 rounded-lg shadow-xs transition-colors cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Report</span>
@@ -256,14 +256,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
           <button
             onClick={handlePdf}
             disabled={isGenerating}
-            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border rounded transition-colors ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border rounded-lg transition-colors ${
               isGenerating && generatingFormat === 'PDF'
-                ? 'bg-blue-50 dark:bg-blue-950 text-blue-600 border-blue-400 animate-pulse'
-                : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 hover:bg-slate-50'
+                ? 'bg-[#e8f5ef] dark:bg-emerald-950 text-[#006a4e] border-[#006a4e] animate-pulse'
+                : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111d18] border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25]'
             }`}
           >
             {isGenerating && generatingFormat === 'PDF' ? (
-              <Loader2 className="w-3 h-3 animate-spin text-blue-500" />
+              <Loader2 className="w-3 h-3 animate-spin text-[#006a4e]" />
             ) : null}
             <span>PDF</span>
           </button>
@@ -271,14 +271,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
           <button
             onClick={handleDocx}
             disabled={isGenerating}
-            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border rounded transition-colors ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border rounded-lg transition-colors ${
               isGenerating && generatingFormat === 'DOCX'
-                ? 'bg-blue-50 dark:bg-blue-950 text-blue-600 border-blue-400 animate-pulse'
-                : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 hover:bg-slate-50'
+                ? 'bg-[#e8f5ef] dark:bg-emerald-950 text-[#006a4e] border-[#006a4e] animate-pulse'
+                : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111d18] border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25]'
             }`}
           >
             {isGenerating && generatingFormat === 'DOCX' ? (
-              <Loader2 className="w-3 h-3 animate-spin text-blue-500" />
+              <Loader2 className="w-3 h-3 animate-spin text-[#006a4e]" />
             ) : null}
             <span>DOCX</span>
           </button>
@@ -286,14 +286,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
           <button
             onClick={() => handleExcel('xls')}
             disabled={isGenerating}
-            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border rounded transition-colors ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border rounded-lg transition-colors ${
               isGenerating && (generatingFormat === 'XLS' || generatingFormat === 'XLSX')
-                ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600 border-emerald-400 animate-pulse'
-                : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 hover:bg-slate-50'
+                ? 'bg-[#e8f5ef] dark:bg-emerald-950 text-[#006a4e] border-[#006a4e] animate-pulse'
+                : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111d18] border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25]'
             }`}
           >
             {isGenerating && (generatingFormat === 'XLS' || generatingFormat === 'XLSX') ? (
-              <Loader2 className="w-3 h-3 animate-spin text-emerald-500" />
+              <Loader2 className="w-3 h-3 animate-spin text-[#006a4e]" />
             ) : null}
             <span>XLS</span>
           </button>
@@ -302,7 +302,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left Side: 11 Report Types Picker */}
-        <div className="lg:col-span-1 space-y-1.5 bg-white dark:bg-slate-800/80 p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs h-fit">
+        <div className="lg:col-span-1 space-y-1.5 bg-white dark:bg-[#111d18] p-3 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] h-fit">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 py-1 mb-1">
             Report Types
           </h2>
@@ -313,14 +313,14 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
               <button
                 key={cfg.id}
                 onClick={() => setSelectedReport(cfg.id)}
-                className={`w-full text-left p-2 rounded-md transition-colors text-xs flex flex-col gap-0.5 ${
+                className={`w-full text-left p-2.5 rounded-lg transition-colors text-xs flex flex-col gap-0.5 ${
                   isSelected
-                    ? 'bg-blue-600 text-white shadow-xs font-semibold'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60'
+                    ? 'bg-[#006a4e] text-white shadow-xs font-semibold'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25]'
                 }`}
               >
                 <span>{cfg.label}</span>
-                <span className={`text-[10px] ${isSelected ? 'text-blue-100' : 'text-slate-400'}`}>
+                <span className={`text-[10px] ${isSelected ? 'text-emerald-100' : 'text-slate-400'}`}>
                   {cfg.description}
                 </span>
               </button>
@@ -335,7 +335,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
             selectedReport === 'date-range' ||
             selectedReport === 'case-no-search' ||
             selectedReport === 'custom-filtered') && (
-            <div className="bg-white dark:bg-slate-800/80 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs">
+            <div className="bg-white dark:bg-[#111d18] p-4 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)]">
               <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-2">
                 Report Filter Parameters:
               </span>
@@ -374,7 +374,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
                       value={caseNoFilter}
                       onChange={(e) => setCaseNoFilter(e.target.value)}
                       placeholder="e.g. 2026 or WP"
-                      className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-slate-800 dark:text-slate-100"
+                      className="w-full px-3 py-2 text-xs bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#006a4e]"
                     />
                   </div>
                 )}
@@ -383,12 +383,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
           )}
 
           {/* Formal Official Report Document Preview Box */}
-          <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 shadow-md p-6 font-sans">
+          <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.06)] p-6 font-sans">
             {/* Report Header as required by prompt section 39 */}
-            <div className="border-b-2 border-blue-900 dark:border-blue-500 pb-3 mb-4">
+            <div className="border-b-2 border-[#006a4e] dark:border-emerald-500 pb-3 mb-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-black tracking-wider text-blue-900 dark:text-blue-400">
+                  <h2 className="text-lg font-black tracking-wider text-[#006a4e] dark:text-emerald-400">
                     VOLUMNBOOK
                   </h2>
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -404,7 +404,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
               <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
                 <div>
                   <strong className="text-slate-800 dark:text-slate-200">Report: </strong>
-                  <span className="text-blue-700 dark:text-blue-300 font-semibold">{reportTitle}</span>
+                  <span className="text-[#006a4e] dark:text-emerald-300 font-semibold">{reportTitle}</span>
                 </div>
                 <div className="text-slate-500 dark:text-slate-400">
                   <span>Applied Filter: {filterDescription}</span>
@@ -423,41 +423,45 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
               </div>
             ) : (
               <div className="overflow-x-auto max-h-[480px] overflow-y-auto">
-                <table className="w-full text-left text-xs border border-slate-200 dark:border-slate-800">
-                  <thead className="bg-blue-950 text-white font-semibold">
+                <table className="w-full text-left text-xs border border-[#dce6e0] dark:border-[#1f332a]">
+                  <thead className="bg-[#006a4e] text-white font-semibold">
                     <tr>
-                      <th className="py-2 px-2.5 w-12 text-center border-r border-blue-900">Sl</th>
-                      <th className="py-2 px-3 border-r border-blue-900 min-w-[110px]">Case No</th>
-                      <th className="py-2 px-2.5 text-center border-r border-blue-900">Judgement Date</th>
-                      <th className="py-2 px-2.5 text-center border-r border-blue-900">Draft Date</th>
-                      <th className="py-2 px-2.5 text-center border-r border-blue-900">Final Date</th>
-                      <th className="py-2 px-2.5 text-center border-r border-blue-900">Sent to Section</th>
-                      <th className="py-2 px-3 border-r border-blue-900">Remarks</th>
+                      <th className="py-2 px-2.5 w-12 text-center border-r border-emerald-700/60">Sl</th>
+                      <th className="py-2 px-3 border-r border-emerald-700/60 min-w-[110px]">Case No</th>
+                      <th className="py-2 px-2.5 text-center border-r border-emerald-700/60">Judgement Date</th>
+                      <th className="py-2 px-2.5 text-center border-r border-emerald-700/60">Draft Date</th>
+                      <th className="py-2 px-2.5 text-center border-r border-emerald-700/60">Final Date</th>
+                      <th className="py-2 px-2.5 text-center border-r border-emerald-700/60">Sent to Section</th>
+                      <th className="py-2 px-3 border-r border-emerald-700/60">Result</th>
+                      <th className="py-2 px-3 border-r border-emerald-700/60">Remarks</th>
                       <th className="py-2 px-3 min-w-[120px]">Justice Name</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
+                  <tbody className="divide-y divide-[#ebf2ee] dark:divide-[#1a2b24] text-slate-800 dark:text-slate-200">
                     {filteredRecords.map((r) => (
-                      <tr key={r.Id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                        <td className="py-1.5 px-2.5 text-center font-mono font-bold text-slate-600 dark:text-slate-400 border-r border-slate-200 dark:border-slate-800">
+                      <tr key={r.Id} className="hover:bg-[#e8f5ef]/50 dark:hover:bg-[#152820]">
+                        <td className="py-1.5 px-2.5 text-center font-mono font-bold text-slate-600 dark:text-slate-400 border-r border-[#ebf2ee] dark:border-[#1a2b24]">
                           {r.SerialNo}
                         </td>
-                        <td className="py-1.5 px-3 font-semibold text-blue-800 dark:text-blue-300 border-r border-slate-200 dark:border-slate-800">
+                        <td className="py-1.5 px-3 font-semibold text-[#006a4e] dark:text-emerald-300 border-r border-[#ebf2ee] dark:border-[#1a2b24]">
                           {r.CaseNo}
                         </td>
-                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-slate-200 dark:border-slate-800">
+                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-[#ebf2ee] dark:border-[#1a2b24]">
                           {formatToDisplayDate(r.JudgementDate) || '—'}
                         </td>
-                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-slate-200 dark:border-slate-800">
+                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-[#ebf2ee] dark:border-[#1a2b24]">
                           {formatToDisplayDate(r.DraftDate) || '—'}
                         </td>
-                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-slate-200 dark:border-slate-800">
+                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-[#ebf2ee] dark:border-[#1a2b24]">
                           {formatToDisplayDate(r.FinalDate) || '—'}
                         </td>
-                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-slate-200 dark:border-slate-800">
+                        <td className="py-1.5 px-2.5 text-center font-mono border-r border-[#ebf2ee] dark:border-[#1a2b24]">
                           {formatToDisplayDate(r.SendToSectionDate) || '—'}
                         </td>
-                        <td className="py-1.5 px-3 text-slate-600 dark:text-slate-400 truncate max-w-xs border-r border-slate-200 dark:border-slate-800">
+                        <td className="py-1.5 px-3 font-medium text-slate-800 dark:text-slate-200 border-r border-[#ebf2ee] dark:border-[#1a2b24] whitespace-nowrap">
+                          {r.Result || '—'}
+                        </td>
+                        <td className="py-1.5 px-3 text-slate-600 dark:text-slate-400 truncate max-w-xs border-r border-[#ebf2ee] dark:border-[#1a2b24]">
                           {r.Remarks || '—'}
                         </td>
                         <td className="py-1.5 px-3 font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">
@@ -471,7 +475,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ onNavigate, onPrintRep
             )}
 
             {/* Report Footer */}
-            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+            <div className="mt-4 pt-3 border-t border-[#dce6e0] dark:border-[#1f332a] flex items-center justify-between text-[10px] text-slate-400 font-mono">
               <span>Generated by VolumnBook — Confidential Office Record</span>
               <span>Document Page 1 of 1</span>
             </div>

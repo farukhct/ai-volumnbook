@@ -40,29 +40,29 @@ export const StatusBar: React.FC<StatusBarProps> = ({
     msgLower.includes('cleaning');
 
   return (
-    <footer className="relative h-6 bg-slate-900 border-t border-slate-800 text-slate-300 text-[11px] px-3 flex items-center justify-between select-none flex-shrink-0 z-30 font-mono">
+    <footer className="relative h-7 bg-white dark:bg-[#111d18] border-t border-[#dce6e0] dark:border-[#1f332a] text-slate-600 dark:text-slate-300 text-[11px] px-4 flex items-center justify-between select-none flex-shrink-0 z-30 font-mono">
       {/* Top Animated Shimmer Bar when Working */}
       {isActivelyWorking && (
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-slate-800 overflow-hidden">
-          <div className="h-full w-1/3 bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 animate-shimmer" />
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-emerald-100 dark:bg-emerald-950 overflow-hidden">
+          <div className="h-full w-1/3 bg-gradient-to-r from-[#006a4e] via-emerald-500 to-teal-400 animate-shimmer" />
         </div>
       )}
 
       {/* Left items: Active operation or Database status */}
       <div className="flex items-center gap-3 truncate">
         {/* Database state with animated activity indicator */}
-        <div className="flex items-center gap-1.5 text-emerald-400">
+        <div className="flex items-center gap-1.5 text-[#006a4e] dark:text-emerald-400">
           {isActivelyWorking ? (
             <div className="relative flex items-center justify-center">
-              <span className="animate-ping absolute inline-flex h-2.5 w-2.5 rounded-full bg-blue-400 opacity-75" />
-              <Loader2 className="w-3 h-3 text-blue-400 animate-spin" />
+              <span className="animate-ping absolute inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 opacity-75" />
+              <Loader2 className="w-3 h-3 text-[#006a4e] dark:text-emerald-400 animate-spin" />
             </div>
           ) : (
             <Database className="w-3 h-3" />
           )}
-          <span className="font-sans text-[11px] text-slate-300">
+          <span className="font-sans text-[11px] text-slate-700 dark:text-slate-200 font-medium">
             {isActivelyWorking ? (
-              <span className="text-blue-400 font-semibold flex items-center gap-1">
+              <span className="text-[#006a4e] dark:text-emerald-400 font-semibold flex items-center gap-1">
                 <span>Working</span>
                 <span className="animate-pulse">...</span>
               </span>
@@ -72,22 +72,22 @@ export const StatusBar: React.FC<StatusBarProps> = ({
           </span>
         </div>
 
-        <span className="text-slate-600">|</span>
+        <span className="text-slate-300 dark:text-slate-700">|</span>
 
-        <div className="flex items-center gap-1 text-slate-400 truncate">
-          <HardDrive className="w-3 h-3 text-blue-400" />
-          <span>Records: <strong className="text-slate-200">{totalRecordsCount}</strong></span>
+        <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400 truncate">
+          <HardDrive className="w-3 h-3 text-[#006a4e] dark:text-emerald-400" />
+          <span>Records: <strong className="text-slate-800 dark:text-slate-100">{totalRecordsCount}</strong></span>
         </div>
 
         {lastActionMessage && (
           <>
-            <span className="text-slate-600">|</span>
+            <span className="text-slate-300 dark:text-slate-700">|</span>
             <div className="flex items-center gap-1.5 truncate">
               {isActivelyWorking && (
-                <Activity className="w-3 h-3 text-blue-400 animate-pulse flex-shrink-0" />
+                <Activity className="w-3 h-3 text-[#006a4e] dark:text-emerald-400 animate-pulse flex-shrink-0" />
               )}
               <span className={`font-sans truncate text-[11px] ${
-                isActivelyWorking ? 'text-blue-300 font-medium' : 'text-blue-400'
+                isActivelyWorking ? 'text-[#006a4e] dark:text-emerald-300 font-semibold' : 'text-slate-600 dark:text-slate-300'
               }`}>
                 {lastActionMessage}
               </span>
@@ -98,21 +98,21 @@ export const StatusBar: React.FC<StatusBarProps> = ({
 
       {/* Right items: Mode, shortcuts, system date */}
       <div className="flex items-center gap-3">
-        <div className="hidden sm:flex items-center gap-1 text-slate-400">
+        <div className="hidden sm:flex items-center gap-1 text-slate-500 dark:text-slate-400">
           <Keyboard className="w-3 h-3 text-slate-400" />
           <span className="text-[10px]">Shortcuts: Ctrl+N, Ctrl+F, Ctrl+P, Ctrl+B</span>
         </div>
 
-        <span className="hidden sm:inline text-slate-600">|</span>
+        <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
 
-        <div className="flex items-center gap-1 text-blue-400">
+        <div className="flex items-center gap-1 text-[#006a4e] dark:text-emerald-400 font-medium">
           <WifiOff className="w-3 h-3" />
           <span className="text-[10px]">Offline</span>
         </div>
 
-        <span className="text-slate-600">|</span>
+        <span className="text-slate-300 dark:text-slate-700">|</span>
 
-        <div className="text-slate-300 text-[10px]">
+        <div className="text-slate-600 dark:text-slate-300 text-[10px]">
           {todayFormatted}
         </div>
       </div>

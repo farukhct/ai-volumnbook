@@ -61,9 +61,9 @@ export const BackupView: React.FC = () => {
 
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <div className="pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="pb-4 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <DatabaseBackup className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          <DatabaseBackup className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
           Backup Database
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -73,9 +73,9 @@ export const BackupView: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Main Backup Action Box */}
-        <div className="md:col-span-2 bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-6 space-y-5">
+        <div className="md:col-span-2 bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-6 space-y-5">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+            <div className="p-2.5 rounded-lg bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#006a4e] dark:text-emerald-400 border border-[#cde6d8] dark:border-emerald-900/50">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -85,13 +85,13 @@ export const BackupView: React.FC = () => {
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
                 Flushes all pending transactions, validates database integrity, and exports a timestamped copy:
               </p>
-              <div className="mt-2 font-mono text-[11px] bg-slate-100 dark:bg-slate-900 px-3 py-1.5 rounded border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+              <div className="mt-2 font-mono text-[11px] bg-[#f8fbf9] dark:bg-[#0e1915] px-3 py-1.5 rounded-lg border border-[#dce6e0] dark:border-[#1f332a] text-slate-700 dark:text-slate-300">
                 VolumnBook_Backup_YYYY-MM-DD_HH-mm-ss.db
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-md border border-slate-200 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+          <div className="bg-[#f8fbf9] dark:bg-[#0e1915] p-4 rounded-lg border border-[#dce6e0] dark:border-[#1f332a] space-y-2 text-xs text-slate-600 dark:text-slate-300">
             <span className="font-semibold block text-slate-800 dark:text-slate-200">
               Best Practice Recommendations:
             </span>
@@ -105,10 +105,10 @@ export const BackupView: React.FC = () => {
           <button
             onClick={handleCreateBackup}
             disabled={isBackingUp}
-            className={`w-full flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-md shadow-xs transition-all ${
+            className={`w-full flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg shadow-xs transition-all ${
               isBackingUp
-                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white animate-pulse shadow-md cursor-wait'
-                : 'bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white cursor-pointer hover:shadow-md'
+                ? 'bg-[#006a4e] text-white animate-pulse shadow-md cursor-wait'
+                : 'bg-[#006a4e] hover:bg-[#00523c] active:bg-[#004130] text-white cursor-pointer hover:shadow-md'
             }`}
           >
             {isBackingUp ? (
@@ -127,22 +127,22 @@ export const BackupView: React.FC = () => {
 
         {/* Backup History & Location Info */}
         <div className="space-y-4">
-          <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-4">
+          <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-2">
-              <HardDrive className="w-3.5 h-3.5 text-blue-500" />
+              <HardDrive className="w-3.5 h-3.5 text-[#006a4e] dark:text-emerald-400" />
               <span>Target Directory</span>
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-normal">
               Backups are saved to your chosen folder or default Windows path:
             </p>
-            <div className="mt-2 text-[10px] font-mono bg-slate-100 dark:bg-slate-900 p-2 rounded border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 break-all">
+            <div className="mt-2 text-[10px] font-mono bg-[#f8fbf9] dark:bg-[#0e1915] p-2 rounded-lg border border-[#dce6e0] dark:border-[#1f332a] text-slate-600 dark:text-slate-400 break-all">
               %APPDATA%\VolumnBook\backups\
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-4">
+          <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-2">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <Clock className="w-3.5 h-3.5 text-[#006a4e] dark:text-emerald-400" />
               <span>Session Backups</span>
             </h3>
 
@@ -151,7 +151,7 @@ export const BackupView: React.FC = () => {
             ) : (
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {backupHistory.map((b, i) => (
-                  <div key={i} className="text-[11px] p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-800">
+                  <div key={i} className="text-[11px] p-2 bg-[#f8fbf9] dark:bg-[#0e1915] rounded-lg border border-[#dce6e0] dark:border-[#1f332a]">
                     <span className="font-mono font-semibold block text-slate-800 dark:text-slate-200 truncate">
                       {b.filename}
                     </span>

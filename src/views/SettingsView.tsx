@@ -55,9 +55,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
 
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-6">
-      <div className="pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="pb-4 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Settings className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+          <Settings className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
           Application Settings
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -67,12 +67,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Appearance & Themes */}
-        <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-5 space-y-4">
+        <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-5 space-y-4">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             Appearance & Display
           </h2>
 
-          <div className="flex items-center justify-between p-3 rounded-md bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between p-3 rounded-lg bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a]">
             <div>
               <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 block">
                 Visual Theme
@@ -83,7 +83,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
             </div>
             <button
               onClick={onToggleTheme}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] text-slate-700 dark:text-slate-200 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] transition-colors cursor-pointer"
             >
               {theme === 'dark' ? (
                 <>
@@ -91,7 +91,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
                 </>
               ) : (
                 <>
-                  <Moon className="w-3.5 h-3.5 text-blue-500" /> Switch to Dark
+                  <Moon className="w-3.5 h-3.5 text-[#006a4e]" /> Switch to Dark
                 </>
               )}
             </button>
@@ -105,7 +105,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
               type="text"
               disabled
               value="dd-MM-yyyy (Strict Office Standard)"
-              className="w-full px-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded font-mono text-slate-500 cursor-not-allowed"
+              className="w-full px-3 py-1.5 text-xs bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a] rounded-lg font-mono text-slate-500 cursor-not-allowed"
             />
           </div>
 
@@ -116,20 +116,20 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setDefaultOrientation('landscape')}
-                className={`flex-1 py-1.5 text-xs font-medium rounded border ${
+                className={`flex-1 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                   defaultOrientation === 'landscape'
-                    ? 'border-blue-600 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-semibold'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                    ? 'border-[#006a4e] bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#00523c] dark:text-emerald-300 font-semibold'
+                    : 'border-[#dce6e0] dark:border-[#1f332a] text-slate-600 dark:text-slate-400 hover:bg-[#f8fbf9] dark:hover:bg-[#15241e]'
                 }`}
               >
                 Landscape (Recommended)
               </button>
               <button
                 onClick={() => setDefaultOrientation('portrait')}
-                className={`flex-1 py-1.5 text-xs font-medium rounded border ${
+                className={`flex-1 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                   defaultOrientation === 'portrait'
-                    ? 'border-blue-600 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-semibold'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                    ? 'border-[#006a4e] bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#00523c] dark:text-emerald-300 font-semibold'
+                    : 'border-[#dce6e0] dark:border-[#1f332a] text-slate-600 dark:text-slate-400 hover:bg-[#f8fbf9] dark:hover:bg-[#15241e]'
                 }`}
               >
                 Portrait
@@ -139,7 +139,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
         </div>
 
         {/* Database Directory Information */}
-        <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-5 space-y-4">
+        <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-5 space-y-4">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             Database & File Architecture
           </h2>
@@ -149,7 +149,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
               <span className="text-[10px] text-slate-400 uppercase font-semibold block">
                 Primary Database File
               </span>
-              <div className="mt-1 font-mono text-[11px] p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 break-all">
+              <div className="mt-1 font-mono text-[11px] p-2 bg-[#f8fbf9] dark:bg-[#0e1915] rounded-lg border border-[#dce6e0] dark:border-[#1f332a] text-slate-700 dark:text-slate-300 break-all">
                 %APPDATA%\VolumnBook\data\VolumnBook.db
               </div>
             </div>
@@ -158,7 +158,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
               <span className="text-[10px] text-slate-400 uppercase font-semibold block">
                 Backups Storage Path
               </span>
-              <div className="mt-1 font-mono text-[11px] p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 break-all">
+              <div className="mt-1 font-mono text-[11px] p-2 bg-[#f8fbf9] dark:bg-[#0e1915] rounded-lg border border-[#dce6e0] dark:border-[#1f332a] text-slate-700 dark:text-slate-300 break-all">
                 %APPDATA%\VolumnBook\backups\
               </div>
             </div>
@@ -167,7 +167,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
               <span className="text-[10px] text-slate-400 uppercase font-semibold block">
                 Application Logs Path
               </span>
-              <div className="mt-1 font-mono text-[11px] p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 break-all">
+              <div className="mt-1 font-mono text-[11px] p-2 bg-[#f8fbf9] dark:bg-[#0e1915] rounded-lg border border-[#dce6e0] dark:border-[#1f332a] text-slate-700 dark:text-slate-300 break-all">
                 %APPDATA%\VolumnBook\logs\volumnbook.log
               </div>
             </div>
@@ -175,46 +175,46 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
         </div>
 
         {/* Keyboard Shortcuts Reference */}
-        <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-5 space-y-3">
+        <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-5 space-y-3">
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-            <Keyboard className="w-4 h-4 text-blue-500" />
+            <Keyboard className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />
             <span>Keyboard Shortcuts</span>
           </h2>
 
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="flex items-center justify-between p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a]">
               <span className="text-slate-600 dark:text-slate-400">New Entry</span>
-              <kbd className="font-mono text-[10px] bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-bold">
+              <kbd className="font-mono text-[10px] bg-white dark:bg-[#111d18] px-1.5 py-0.5 rounded border border-[#cbd5cf] dark:border-[#2a4237] font-bold">
                 Ctrl + N
               </kbd>
             </div>
-            <div className="flex items-center justify-between p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a]">
               <span className="text-slate-600 dark:text-slate-400">Search Records</span>
-              <kbd className="font-mono text-[10px] bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-bold">
+              <kbd className="font-mono text-[10px] bg-white dark:bg-[#111d18] px-1.5 py-0.5 rounded border border-[#cbd5cf] dark:border-[#2a4237] font-bold">
                 Ctrl + F
               </kbd>
             </div>
-            <div className="flex items-center justify-between p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a]">
               <span className="text-slate-600 dark:text-slate-400">Print Preview</span>
-              <kbd className="font-mono text-[10px] bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-bold">
+              <kbd className="font-mono text-[10px] bg-white dark:bg-[#111d18] px-1.5 py-0.5 rounded border border-[#cbd5cf] dark:border-[#2a4237] font-bold">
                 Ctrl + P
               </kbd>
             </div>
-            <div className="flex items-center justify-between p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a]">
               <span className="text-slate-600 dark:text-slate-400">Save Form</span>
-              <kbd className="font-mono text-[10px] bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-bold">
+              <kbd className="font-mono text-[10px] bg-white dark:bg-[#111d18] px-1.5 py-0.5 rounded border border-[#cbd5cf] dark:border-[#2a4237] font-bold">
                 Ctrl + S
               </kbd>
             </div>
-            <div className="flex items-center justify-between p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a]">
               <span className="text-slate-600 dark:text-slate-400">Backup Database</span>
-              <kbd className="font-mono text-[10px] bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-bold">
+              <kbd className="font-mono text-[10px] bg-white dark:bg-[#111d18] px-1.5 py-0.5 rounded border border-[#cbd5cf] dark:border-[#2a4237] font-bold">
                 Ctrl + B
               </kbd>
             </div>
-            <div className="flex items-center justify-between p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between p-2 rounded-lg bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#dce6e0] dark:border-[#1f332a]">
               <span className="text-slate-600 dark:text-slate-400">Dismiss Modal</span>
-              <kbd className="font-mono text-[10px] bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-bold">
+              <kbd className="font-mono text-[10px] bg-white dark:bg-[#111d18] px-1.5 py-0.5 rounded border border-[#cbd5cf] dark:border-[#2a4237] font-bold">
                 Escape
               </kbd>
             </div>
@@ -222,32 +222,32 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
         </div>
 
         {/* Application System Logs Viewer */}
-        <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-5 space-y-3">
+        <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-              <FileCode className="w-4 h-4 text-emerald-500" />
+              <FileCode className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />
               <span>System Activity Log</span>
             </h2>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={handleExportLogs}
-                className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline"
+                className="text-[11px] font-medium text-[#006a4e] dark:text-emerald-400 hover:underline cursor-pointer"
               >
                 Export Log File
               </button>
               <span className="text-slate-300 dark:text-slate-600">·</span>
               <button
                 onClick={handleClearLogs}
-                className="text-[11px] text-red-500 hover:underline"
+                className="text-[11px] text-red-500 hover:underline cursor-pointer"
               >
                 Clear
               </button>
             </div>
           </div>
 
-          <div className="bg-slate-950 text-slate-300 p-3 rounded font-mono text-[10px] max-h-40 overflow-y-auto space-y-1">
+          <div className="bg-[#09130f] text-slate-300 p-3 rounded-lg border border-[#1f332a] font-mono text-[10px] max-h-40 overflow-y-auto space-y-1">
             {logs.length === 0 ? (
-              <span className="text-slate-600">No log entries available.</span>
+              <span className="text-slate-500">No log entries available.</span>
             ) : (
               logs.map((l) => (
                 <div key={l.id} className="leading-tight">
@@ -258,7 +258,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ theme, onToggleTheme
                         ? 'text-red-400 font-bold'
                         : l.level === 'WARN'
                         ? 'text-amber-400'
-                        : 'text-blue-400'
+                        : 'text-emerald-400'
                     }
                   >
                     [{l.category}]

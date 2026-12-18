@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS VolumeBook (
     DraftDate TEXT NULL,            -- Format: YYYY-MM-DD
     FinalDate TEXT NULL,            -- Format: YYYY-MM-DD
     SendToSectionDate TEXT NULL,    -- Format: YYYY-MM-DD
+    Result TEXT NULL,               -- Case Outcome / Result
     Remarks TEXT NULL,
     CreatedAt TEXT NOT NULL,        -- Format: ISO-8601 UTC
     UpdatedAt TEXT NULL             -- Format: ISO-8601 UTC

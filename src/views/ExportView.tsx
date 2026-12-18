@@ -117,9 +117,9 @@ export const ExportView: React.FC<ExportViewProps> = ({ onNavigate }) => {
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-6">
       {/* Top Banner */}
-      <div className="pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="pb-4 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <FileSpreadsheet className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+          <FileSpreadsheet className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
           Export Volume Records
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -127,7 +127,7 @@ export const ExportView: React.FC<ExportViewProps> = ({ onNavigate }) => {
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-6 space-y-6">
+      <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-6 space-y-6">
         {/* Step 1: Select Export Scope */}
         <div>
           <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 block mb-2">
@@ -155,15 +155,15 @@ export const ExportView: React.FC<ExportViewProps> = ({ onNavigate }) => {
               <div
                 key={scope.id}
                 onClick={() => setExportScope(scope.id as any)}
-                className={`p-3.5 rounded-lg border cursor-pointer transition-all ${
+                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                   exportScope === scope.id
-                    ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200'
-                    : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 text-slate-700 dark:text-slate-300'
+                    ? 'border-[#006a4e] bg-[#e8f5ef]/70 dark:bg-emerald-950/40 text-[#00523c] dark:text-emerald-200 ring-1 ring-[#006a4e]'
+                    : 'border-[#dce6e0] dark:border-[#1f332a] hover:border-[#006a4e]/50 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold">{scope.title}</span>
-                  {exportScope === scope.id && <CheckCircle className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
+                  {exportScope === scope.id && <CheckCircle className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />}
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{scope.desc}</p>
               </div>
@@ -212,15 +212,15 @@ export const ExportView: React.FC<ExportViewProps> = ({ onNavigate }) => {
               <div
                 key={fmt.id}
                 onClick={() => setSelectedFormat(fmt.id as any)}
-                className={`p-3.5 rounded-lg border cursor-pointer transition-all ${
+                className={`p-3.5 rounded-xl border cursor-pointer transition-all ${
                   selectedFormat === fmt.id
-                    ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200'
-                    : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 text-slate-700 dark:text-slate-300'
+                    ? 'border-[#006a4e] bg-[#e8f5ef]/70 dark:bg-emerald-950/40 text-[#00523c] dark:text-emerald-200 ring-1 ring-[#006a4e]'
+                    : 'border-[#dce6e0] dark:border-[#1f332a] hover:border-[#006a4e]/50 text-slate-700 dark:text-slate-300'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold">{fmt.title}</span>
-                  <span className="font-mono text-[10px] text-blue-600 dark:text-blue-400 font-bold">
+                  <span className="font-mono text-[10px] text-[#006a4e] dark:text-emerald-400 font-bold">
                     {fmt.ext}
                   </span>
                 </div>
@@ -231,20 +231,20 @@ export const ExportView: React.FC<ExportViewProps> = ({ onNavigate }) => {
         </div>
 
         {/* Export Execution Box */}
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[#dce6e0] dark:border-[#1f332a] flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-xs text-slate-500 dark:text-slate-400">
-            Exporting <strong>{targetRecords.length} records</strong> to <code className="text-blue-600 font-bold">.{selectedFormat}</code>
+            Exporting <strong>{targetRecords.length} records</strong> to <code className="text-[#006a4e] dark:text-emerald-400 font-bold">.{selectedFormat}</code>
           </div>
 
           <button
             onClick={handleExecuteExport}
             disabled={isExporting || targetRecords.length === 0}
-            className={`flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-md shadow-xs transition-all ${
+            className={`flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg shadow-xs transition-all ${
               isExporting
-                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white animate-pulse shadow-md cursor-wait'
+                ? 'bg-gradient-to-r from-[#006a4e] to-emerald-600 text-white animate-pulse shadow-md cursor-wait'
                 : targetRecords.length === 0
                 ? 'bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white cursor-pointer hover:shadow-md'
+                : 'bg-[#006a4e] hover:bg-[#00523c] active:bg-[#004130] text-white cursor-pointer hover:shadow-md'
             }`}
           >
             {isExporting ? (
@@ -263,9 +263,9 @@ export const ExportView: React.FC<ExportViewProps> = ({ onNavigate }) => {
       </div>
 
       {/* Switch to Import Facility Banner */}
-      <div className="bg-slate-100 dark:bg-slate-850 p-4 rounded-lg border border-slate-200 dark:border-slate-750 flex items-center justify-between">
+      <div className="bg-white dark:bg-[#111d18] p-4 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)] flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-md bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400">
+          <div className="p-2 rounded-lg bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#006a4e] dark:text-emerald-400">
             <Upload className="w-4 h-4" />
           </div>
           <div>
@@ -280,7 +280,7 @@ export const ExportView: React.FC<ExportViewProps> = ({ onNavigate }) => {
 
         <button
           onClick={() => onNavigate('import')}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-md shadow-2xs transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#006a4e] dark:text-emerald-400 bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg shadow-2xs transition-colors"
         >
           <span>Open Import Facility</span>
           <ArrowRight className="w-3.5 h-3.5" />

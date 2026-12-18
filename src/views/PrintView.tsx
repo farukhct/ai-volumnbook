@@ -46,18 +46,18 @@ export const PrintView: React.FC<PrintViewProps> = ({
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-4 print:p-0 print:m-0">
       {/* Non-printing Control Toolbar */}
-      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="print:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <div className="flex items-center gap-3">
           <button
             onClick={() => onNavigate('all-records')}
-            className="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+            className="p-1.5 rounded-lg hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] text-slate-500 hover:text-[#006a4e]"
             title="Back to All Records"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
             <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <Printer className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <Printer className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
               Print Preview (A4 Paper Formatted)
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -68,12 +68,12 @@ export const PrintView: React.FC<PrintViewProps> = ({
 
         <div className="flex items-center gap-2">
           {/* Orientation switch */}
-          <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-md text-xs border border-slate-200 dark:border-slate-700">
+          <div className="flex items-center bg-[#f4f8f6] dark:bg-[#15241e] p-0.5 rounded-lg text-xs border border-[#cbd5cf] dark:border-[#2a4237]">
             <button
               onClick={() => setOrientation('portrait')}
-              className={`px-2.5 py-1 rounded transition-colors ${
+              className={`px-2.5 py-1 rounded-md transition-colors ${
                 orientation === 'portrait'
-                  ? 'bg-white dark:bg-slate-700 font-semibold text-blue-600 dark:text-blue-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#111d18] font-semibold text-[#006a4e] dark:text-emerald-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -81,9 +81,9 @@ export const PrintView: React.FC<PrintViewProps> = ({
             </button>
             <button
               onClick={() => setOrientation('landscape')}
-              className={`px-2.5 py-1 rounded transition-colors ${
+              className={`px-2.5 py-1 rounded-md transition-colors ${
                 orientation === 'landscape'
-                  ? 'bg-white dark:bg-slate-700 font-semibold text-blue-600 dark:text-blue-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#111d18] font-semibold text-[#006a4e] dark:text-emerald-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -93,7 +93,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
 
           <button
             onClick={handleTriggerPrint}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-md shadow-xs transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#006a4e] hover:bg-[#00523c] active:bg-[#004130] rounded-lg shadow-xs transition-colors"
           >
             <Printer className="w-4 h-4" />
             <span>Send to Printer</span>
@@ -146,6 +146,7 @@ export const PrintView: React.FC<PrintViewProps> = ({
                 <th className="py-1.5 px-2 text-center border-r border-slate-300">Draft Date</th>
                 <th className="py-1.5 px-2 text-center border-r border-slate-300">Final Date</th>
                 <th className="py-1.5 px-2 text-center border-r border-slate-300">Sent to Section</th>
+                <th className="py-1.5 px-3 border-r border-slate-300">Result</th>
                 <th className="py-1.5 px-3 border-r border-slate-300">Remarks</th>
                 <th className="py-1.5 px-3">Justice Name</th>
               </tr>
@@ -170,6 +171,9 @@ export const PrintView: React.FC<PrintViewProps> = ({
                   </td>
                   <td className="py-1.5 px-2 text-center font-mono border-r border-slate-300 whitespace-nowrap">
                     {formatToDisplayDate(r.SendToSectionDate) || '—'}
+                  </td>
+                  <td className="py-1.5 px-3 text-slate-800 font-medium border-r border-slate-300 whitespace-nowrap">
+                    {r.Result || '—'}
                   </td>
                   <td className="py-1.5 px-3 text-slate-700 border-r border-slate-300">
                     {r.Remarks || '—'}

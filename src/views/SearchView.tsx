@@ -51,6 +51,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
   const [fTo, setFTo] = useState<string | null>(null);
   const [sFrom, setSFrom] = useState<string | null>(null);
   const [sTo, setSTo] = useState<string | null>(null);
+  const [resultQuery, setResultQuery] = useState<string>('');
   const [remarksQuery, setRemarksQuery] = useState<string>('');
 
   const [isAdvancedExpanded, setIsAdvancedExpanded] = useState<boolean>(false);
@@ -81,6 +82,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
         finalDateTo: fTo || undefined,
         sendToSectionDateFrom: sFrom || undefined,
         sendToSectionDateTo: sTo || undefined,
+        resultKeyword: resultQuery.trim() || undefined,
         remarksKeyword: remarksQuery.trim() || undefined,
       };
 
@@ -106,6 +108,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
     setFTo(null);
     setSFrom(null);
     setSTo(null);
+    setResultQuery('');
     setRemarksQuery('');
     setHasSearched(false);
 
@@ -135,10 +138,10 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-5">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Search className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <Search className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
             On-Demand Search Facility
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -152,15 +155,15 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
             <>
               <button
                 onClick={handlePrintFiltered}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 rounded shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg shadow-xs"
               >
-                <Printer className="w-3.5 h-3.5 text-indigo-500" />
+                <Printer className="w-3.5 h-3.5 text-[#006a4e] dark:text-emerald-400" />
                 <span>Print Results</span>
               </button>
 
               <button
                 onClick={() => exportToPdf(results, { title: 'Search Results' })}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 rounded shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg shadow-xs"
               >
                 <FileText className="w-3.5 h-3.5 text-red-500" />
                 <span>Export PDF</span>
@@ -168,9 +171,9 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
 
               <button
                 onClick={() => exportToExcel(results, 'xls', { title: 'Search Results' })}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 rounded shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg shadow-xs"
               >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-500" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-[#006a4e] dark:text-emerald-400" />
                 <span>Export XLS</span>
               </button>
             </>
@@ -179,7 +182,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
       </div>
 
       {/* Search Input Box Card */}
-      <form onSubmit={handleExecuteSearch} className="bg-white dark:bg-slate-800/90 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs p-4 space-y-4">
+      <form onSubmit={handleExecuteSearch} className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-4 space-y-4">
         {/* Global Search Bar */}
         <div className="flex flex-col sm:flex-row items-center gap-2">
           <div className="relative flex-1 w-full">
@@ -188,8 +191,8 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
               type="text"
               value={globalQuery}
               onChange={(e) => setGlobalQuery(e.target.value)}
-              placeholder="Search across all fields: Serial No, Case No, Dates (dd-MM-yyyy), Remarks..."
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500 font-medium"
+              placeholder="Search across all fields: Serial No, Case No, Dates (dd-MM-yyyy), Result, Remarks..."
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#006a4e] focus:ring-2 focus:ring-[#006a4e]/20 font-medium"
             />
           </div>
 
@@ -197,10 +200,10 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
             <button
               type="button"
               onClick={() => setIsAdvancedExpanded(!isAdvancedExpanded)}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors ${
                 isAdvancedExpanded
-                  ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-400 text-blue-700 dark:text-blue-300'
-                  : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
+                  ? 'bg-[#e8f5ef] dark:bg-emerald-950/60 border-[#006a4e] text-[#006a4e] dark:text-emerald-300'
+                  : 'bg-[#f4f8f6] dark:bg-[#15241e] border-[#cbd5cf] dark:border-[#2a4237] text-slate-700 dark:text-slate-300 hover:bg-[#e8f5ef]'
               }`}
             >
               <Filter className="w-3.5 h-3.5" />
@@ -210,10 +213,10 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
             <button
               type="submit"
               disabled={isLoading}
-              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-md shadow-xs transition-all flex-1 sm:flex-initial justify-center ${
+              className={`flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg shadow-xs transition-all flex-1 sm:flex-initial justify-center ${
                 isLoading
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white animate-pulse shadow-md cursor-wait'
-                  : 'bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white cursor-pointer hover:shadow-md'
+                  ? 'bg-gradient-to-r from-[#006a4e] to-emerald-600 text-white animate-pulse shadow-md cursor-wait'
+                  : 'bg-[#006a4e] hover:bg-[#00523c] active:bg-[#004130] text-white cursor-pointer hover:shadow-md'
               }`}
             >
               {isLoading ? (
@@ -233,7 +236,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
               type="button"
               onClick={handleReset}
               title="Reset All Filters"
-              className="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
+              className="p-2 text-slate-500 hover:text-[#006a4e] dark:text-slate-400 dark:hover:text-emerald-300 hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -242,7 +245,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
 
         {/* Collapsible Advanced Multi-Field Filters */}
         {isAdvancedExpanded && (
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-in fade-in">
+          <div className="pt-4 border-t border-[#dce6e0] dark:border-[#1f332a] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-in fade-in">
             {/* Case No */}
             <div>
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
@@ -253,7 +256,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
                 value={caseNoQuery}
                 onChange={(e) => setCaseNoQuery(e.target.value)}
                 placeholder="e.g. WP/2026"
-                className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-slate-800 dark:text-slate-100"
+                className="w-full px-3 py-1.5 text-xs bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#006a4e]"
               />
             </div>
 
@@ -267,7 +270,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
                 value={justiceQuery}
                 onChange={(e) => setJusticeQuery(e.target.value)}
                 placeholder="e.g. Justice Rahman"
-                className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-slate-800 dark:text-slate-100"
+                className="w-full px-3 py-1.5 text-xs bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#006a4e]"
               />
             </div>
 
@@ -315,8 +318,22 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
               </div>
             </div>
 
+            {/* Result Keyword */}
+            <div>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                Result Contains Keyword
+              </label>
+              <input
+                type="text"
+                value={resultQuery}
+                onChange={(e) => setResultQuery(e.target.value)}
+                placeholder="e.g. Allowed, Dismissed..."
+                className="w-full px-3 py-1.5 text-xs bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#006a4e]"
+              />
+            </div>
+
             {/* Remarks Keyword */}
-            <div className="sm:col-span-2">
+            <div>
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                 Remarks Contains Keyword
               </label>
@@ -325,7 +342,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
                 value={remarksQuery}
                 onChange={(e) => setRemarksQuery(e.target.value)}
                 placeholder="Search words inside remarks..."
-                className="w-full px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-slate-800 dark:text-slate-100"
+                className="w-full px-3 py-1.5 text-xs bg-[#f8fbf9] dark:bg-[#0e1915] border border-[#cbd5cf] dark:border-[#2a4237] rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#006a4e]"
               />
             </div>
           </div>
@@ -335,14 +352,14 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
       {/* Result Count Banner */}
       <div className="flex items-center justify-between px-2 text-xs">
         <div className="font-semibold text-slate-700 dark:text-slate-200">
-          Showing <span className="text-blue-600 dark:text-blue-400 font-mono text-sm font-bold">{results.length}</span> of{' '}
+          Showing <span className="text-[#006a4e] dark:text-emerald-400 font-mono text-sm font-bold">{results.length}</span> of{' '}
           <span className="font-mono">{totalDbCount}</span> records
         </div>
 
         {hasSearched && (
           <button
             onClick={handleReset}
-            className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-xs text-[#006a4e] dark:text-emerald-400 hover:underline"
           >
             Clear Filters & Show All
           </button>
@@ -350,18 +367,18 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
       </div>
 
       {/* Results Table */}
-      <div className="bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] overflow-hidden">
         {isLoading ? (
           <div className="p-12 text-center flex flex-col items-center justify-center space-y-4">
             <div className="relative flex items-center justify-center w-16 h-16">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-20" />
-              <div className="relative p-3.5 bg-blue-50 dark:bg-blue-950/60 rounded-full border border-blue-200 dark:border-blue-800">
-                <Search className="w-7 h-7 text-blue-600 dark:text-blue-400 animate-pulse" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-20" />
+              <div className="relative p-3.5 bg-[#e8f5ef] dark:bg-emerald-950/60 rounded-full border border-[#b7dccb] dark:border-emerald-800">
+                <Search className="w-7 h-7 text-[#006a4e] dark:text-emerald-400 animate-pulse" />
               </div>
             </div>
             <div>
               <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2">
-                <Loader2 className="w-4 h-4 text-blue-500 animate-spin" />
+                <Loader2 className="w-4 h-4 text-[#006a4e] dark:text-emerald-400 animate-spin" />
                 <span>Searching SQLite Database Records...</span>
               </h3>
               <p className="text-xs text-slate-400 mt-1">
@@ -370,9 +387,9 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
             </div>
             {/* Animated shimmer skeleton rows */}
             <div className="w-full max-w-xl space-y-2 pt-2">
-              <div className="h-6 w-full bg-slate-100 dark:bg-slate-700/50 rounded animate-pulse" />
-              <div className="h-6 w-full bg-slate-100 dark:bg-slate-700/40 rounded animate-pulse" />
-              <div className="h-6 w-full bg-slate-100 dark:bg-slate-700/30 rounded animate-pulse" />
+              <div className="h-6 w-full bg-[#ebf2ee] dark:bg-[#15241e] rounded animate-pulse" />
+              <div className="h-6 w-full bg-[#ebf2ee] dark:bg-[#15241e] rounded animate-pulse" />
+              <div className="h-6 w-full bg-[#ebf2ee] dark:bg-[#15241e] rounded animate-pulse" />
             </div>
           </div>
         ) : results.length === 0 ? (
@@ -384,7 +401,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
             </p>
             <button
               onClick={handleReset}
-              className="mt-3 px-3 py-1.5 text-xs font-medium text-blue-600 hover:underline"
+              className="mt-3 px-3 py-1.5 text-xs font-medium text-[#006a4e] dark:text-emerald-400 hover:underline"
             >
               Reset Filters
             </button>
@@ -392,7 +409,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
         ) : (
           <div className="overflow-x-auto max-h-[550px] overflow-y-auto">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-slate-100 dark:bg-slate-900 sticky top-0 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold select-none">
+              <thead className="bg-[#f4f8f6] dark:bg-[#0e1915] sticky top-0 border-b border-[#dce6e0] dark:border-[#1f332a] text-slate-600 dark:text-slate-300 font-semibold select-none">
                 <tr>
                   <th className="py-2.5 px-3 w-16 text-center">Serial No</th>
                   <th className="py-2.5 px-3 min-w-[130px]">Case No</th>
@@ -400,18 +417,19 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
                   <th className="py-2.5 px-3 text-center">Draft Date</th>
                   <th className="py-2.5 px-3 text-center">Final Date</th>
                   <th className="py-2.5 px-3 text-center">Sent to Section</th>
+                  <th className="py-2.5 px-3 min-w-[120px]">Result</th>
                   <th className="py-2.5 px-3 min-w-[160px]">Remarks</th>
                   <th className="py-2.5 px-3 min-w-[140px]">Justice Name</th>
                   <th className="py-2.5 px-3 text-center w-24">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-750 text-slate-700 dark:text-slate-200">
+              <tbody className="divide-y divide-[#ebf2ee] dark:divide-[#1a2b24] text-slate-700 dark:text-slate-200">
                 {results.map((r) => (
-                  <tr key={r.Id} className="hover:bg-slate-50/80 dark:hover:bg-slate-750/50 transition-colors">
+                  <tr key={r.Id} className="hover:bg-[#e8f5ef]/60 dark:hover:bg-[#152820] transition-colors">
                     <td className="py-2 px-3 text-center font-mono font-bold text-slate-600 dark:text-slate-300">
                       {r.SerialNo}
                     </td>
-                    <td className="py-2 px-3 font-semibold text-blue-600 dark:text-blue-400">
+                    <td className="py-2 px-3 font-semibold text-[#006a4e] dark:text-emerald-400">
                       {r.CaseNo}
                     </td>
                     <td className="py-2 px-3 text-center font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
@@ -425,6 +443,9 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
                     </td>
                     <td className="py-2 px-3 text-center font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                       {formatToDisplayDate(r.SendToSectionDate) || '—'}
+                    </td>
+                    <td className="py-2 px-3 text-slate-700 dark:text-slate-200 font-medium whitespace-nowrap" title={r.Result || ''}>
+                      {r.Result || '—'}
                     </td>
                     <td className="py-2 px-3 text-slate-500 dark:text-slate-400 max-w-xs truncate" title={r.Remarks || ''}>
                       {r.Remarks || '—'}
@@ -450,7 +471,7 @@ export const SearchView: React.FC<SearchViewProps> = ({ onNavigate, onPrintRecor
                             }
                           }}
                           title="Print this record"
-                          className="p-1 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded transition-colors"
+                          className="p-1 text-slate-400 hover:text-[#006a4e] dark:hover:text-emerald-400 rounded transition-colors"
                         >
                           <Printer className="w-3.5 h-3.5" />
                         </button>

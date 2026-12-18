@@ -66,7 +66,7 @@ export const CleanDatabaseView: React.FC<CleanDatabaseViewProps> = ({ onNavigate
 
   return (
     <div className="p-6 max-w-3xl mx-auto space-y-6">
-      <div className="pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="pb-4 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <h1 className="text-xl font-bold text-red-600 dark:text-red-400 flex items-center gap-2">
           <Trash2 className="w-5 h-5" />
           Clean Database
@@ -76,7 +76,7 @@ export const CleanDatabaseView: React.FC<CleanDatabaseViewProps> = ({ onNavigate
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800/90 rounded-lg border border-red-200 dark:border-red-900/60 shadow-xs p-6 space-y-6">
+      <div className="bg-white dark:bg-[#111d18] rounded-xl border border-red-200 dark:border-red-900/60 shadow-[0_2px_12px_rgba(0,70,48,0.05)] p-6 space-y-6">
         {/* Prominent Red Alert Banner */}
         <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 rounded-lg flex items-start gap-3">
           <ShieldAlert className="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0" />
@@ -91,7 +91,7 @@ export const CleanDatabaseView: React.FC<CleanDatabaseViewProps> = ({ onNavigate
         </div>
 
         {/* Protection Checklist */}
-        <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-md border border-slate-200 dark:border-slate-800 space-y-2 text-xs text-slate-700 dark:text-slate-300">
+        <div className="p-4 bg-[#f8fbf9] dark:bg-[#0e1915] rounded-lg border border-[#dce6e0] dark:border-[#1f332a] space-y-2 text-xs text-slate-700 dark:text-slate-300">
           <span className="font-semibold block text-slate-900 dark:text-slate-100">
             What this action does:
           </span>
@@ -110,7 +110,7 @@ export const CleanDatabaseView: React.FC<CleanDatabaseViewProps> = ({ onNavigate
             id="safetyClean"
             checked={createSafetyBackup}
             onChange={(e) => setCreateSafetyBackup(e.target.checked)}
-            className="rounded border-slate-300 text-red-600 focus:ring-0"
+            className="rounded border-[#cbd5cf] text-red-600 focus:ring-red-500/20 accent-red-600"
           />
           <label htmlFor="safetyClean" className="text-xs text-slate-700 dark:text-slate-300 font-medium cursor-pointer">
             Automatically download a safety backup before purging records (Recommended)
@@ -118,11 +118,11 @@ export const CleanDatabaseView: React.FC<CleanDatabaseViewProps> = ({ onNavigate
         </div>
 
         {/* Action Button */}
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+        <div className="pt-4 border-t border-[#dce6e0] dark:border-[#1f332a] flex justify-end">
           <button
             onClick={() => setShowConfirm(true)}
             disabled={isCleaning}
-            className={`flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-md shadow-xs transition-all ${
+            className={`flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg shadow-xs transition-all ${
               isCleaning
                 ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white animate-pulse shadow-md cursor-wait'
                 : 'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white cursor-pointer hover:shadow-md'

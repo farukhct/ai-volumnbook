@@ -2,6 +2,32 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  /* Tabular numerals for data alignment across tables and counters */
+  table,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Crisp institutional green focus ring */
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 2px solid rgba(0, 106, 78, 0.45);
+    outline-offset: 1px;
+  }
+}
+
 @keyframes shimmer {
   0% {
     transform: translateX(-150%);
@@ -45,6 +71,34 @@
 }
 
 @layer utilities {
+  /* Institutional portal canvas with subtle ambient radial light */
+  .portal-canvas {
+    background-color: #f2f7f4;
+    background-image:
+      radial-gradient(at 15% 10%, rgba(0, 106, 78, 0.06) 0px, transparent 48%),
+      radial-gradient(at 88% 85%, rgba(0, 106, 78, 0.05) 0px, transparent 45%);
+  }
+
+  .dark .portal-canvas {
+    background-color: #0b1411;
+    background-image:
+      radial-gradient(at 15% 10%, rgba(16, 185, 129, 0.06) 0px, transparent 48%),
+      radial-gradient(at 88% 85%, rgba(0, 106, 78, 0.08) 0px, transparent 45%);
+  }
+
+  .portal-card {
+    background-color: #ffffff;
+    border: 1px solid #dce6e0;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 12px rgba(0, 70, 48, 0.05);
+  }
+
+  .dark .portal-card {
+    background-color: #111d18;
+    border-color: #1f332a;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
   .custom-scrollbar::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -53,11 +107,11 @@
     background: transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.4);
+    background: rgba(0, 106, 78, 0.25);
     border-radius: 3px;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.7);
+    background: rgba(0, 106, 78, 0.45);
   }
 
   .animate-shimmer {

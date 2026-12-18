@@ -68,10 +68,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       {/* Top Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#dce6e0] dark:border-[#1f332a]">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-            <Layers className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <Layers className="w-5 h-5 text-[#006a4e] dark:text-emerald-400" />
             Executive Dashboard
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -82,22 +82,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => onNavigate('import')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-md transition-colors shadow-2xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg transition-colors shadow-2xs"
             title="Import data from CSV"
           >
-            <Upload className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            <Upload className="w-3.5 h-3.5 text-[#006a4e] dark:text-emerald-400" />
             <span>Import CSV</span>
           </button>
           <button
             onClick={() => onNavigate('new-entry')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-md shadow-xs transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#006a4e] hover:bg-[#00523c] active:bg-[#004130] rounded-lg shadow-xs transition-colors"
           >
             <PlusCircle className="w-4 h-4" />
             <span>New Record</span>
           </button>
           <button
             onClick={() => onNavigate('reports')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 rounded-md transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-[#111d18] border border-[#cbd5cf] dark:border-[#2a4237] hover:bg-[#e8f5ef] dark:hover:bg-[#1a2e25] rounded-lg transition-colors"
           >
             <FileText className="w-3.5 h-3.5 text-slate-500" />
             <span>View Reports</span>
@@ -108,10 +108,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       {/* Metrics Cards Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {/* Total Records */}
-        <div className="bg-white dark:bg-slate-800/80 p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#111d18] p-3.5 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
             <span className="font-medium">Total Records</span>
-            <Database className="w-4 h-4 text-blue-500" />
+            <Database className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />
           </div>
           <div className="mt-2">
             <span className="text-2xl font-bold font-mono text-slate-900 dark:text-white">
@@ -122,13 +122,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         </div>
 
         {/* With Judgement */}
-        <div className="bg-white dark:bg-slate-800/80 p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#111d18] p-3.5 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
             <span className="font-medium">Judgement Given</span>
-            <Calendar className="w-4 h-4 text-indigo-500" />
+            <Calendar className="w-4 h-4 text-teal-600 dark:text-teal-400" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400">
+            <span className="text-2xl font-bold font-mono text-teal-700 dark:text-teal-400">
               {stats.withJudgementDate}
             </span>
           </div>
@@ -136,7 +136,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         </div>
 
         {/* Awaiting Draft */}
-        <div className="bg-white dark:bg-slate-800/80 p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#111d18] p-3.5 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
             <span className="font-medium">Awaiting Draft</span>
             <Clock className="w-4 h-4 text-amber-500" />
@@ -150,7 +150,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         </div>
 
         {/* Awaiting Final */}
-        <div className="bg-white dark:bg-slate-800/80 p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#111d18] p-3.5 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
             <span className="font-medium">Awaiting Final</span>
             <AlertCircle className="w-4 h-4 text-orange-500" />
@@ -164,13 +164,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         </div>
 
         {/* Awaiting Section */}
-        <div className="bg-white dark:bg-slate-800/80 p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#111d18] p-3.5 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
             <span className="font-medium">Awaiting Section</span>
-            <Send className="w-4 h-4 text-purple-500" />
+            <Send className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold font-mono text-purple-600 dark:text-purple-400">
+            <span className="text-2xl font-bold font-mono text-cyan-700 dark:text-cyan-400">
               {stats.awaitingSendToSection}
             </span>
           </div>
@@ -178,13 +178,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         </div>
 
         {/* Completed */}
-        <div className="bg-white dark:bg-slate-800/80 p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-[#111d18] p-3.5 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_10px_rgba(0,70,48,0.04)] flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
             <span className="font-medium">Completed</span>
-            <CheckCircle className="w-4 h-4 text-emerald-500" />
+            <CheckCircle className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
+            <span className="text-2xl font-bold font-mono text-[#006a4e] dark:text-emerald-400">
               {stats.completedRecords}
             </span>
           </div>
@@ -193,7 +193,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       </div>
 
       {/* Progress Pipeline Visualization */}
-      <div className="bg-white dark:bg-slate-800/80 p-5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs">
+      <div className="bg-white dark:bg-[#111d18] p-5 rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)]">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
           Workflow Pipeline Stages
         </h3>
@@ -203,10 +203,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="h-3 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden flex">
+            <div className="h-3 w-full bg-[#f4f8f6] dark:bg-[#0e1915] rounded-full overflow-hidden flex">
               <div
                 style={{ width: `${(stats.withJudgementDate / stats.totalRecords) * 100}%` }}
-                className="bg-indigo-500 h-full"
+                className="bg-teal-600 h-full"
                 title={`Judgement: ${stats.withJudgementDate}`}
               />
               <div
@@ -221,19 +221,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
               />
               <div
                 style={{ width: `${(stats.awaitingSendToSection / stats.totalRecords) * 100}%` }}
-                className="bg-purple-500 h-full"
+                className="bg-cyan-600 h-full"
                 title={`Awaiting Section: ${stats.awaitingSendToSection}`}
               />
               <div
                 style={{ width: `${(stats.completedRecords / stats.totalRecords) * 100}%` }}
-                className="bg-emerald-500 h-full"
+                className="bg-[#006a4e] h-full"
                 title={`Completed: ${stats.completedRecords}`}
               />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px] text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-indigo-500" />
+                <span className="w-2.5 h-2.5 rounded-xs bg-teal-600" />
                 <span>Judgement ({Math.round((stats.withJudgementDate / stats.totalRecords) * 100 || 0)}%)</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -245,11 +245,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
                 <span>Pending Final ({Math.round((stats.awaitingFinalDate / stats.totalRecords) * 100 || 0)}%)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-purple-500" />
+                <span className="w-2.5 h-2.5 rounded-xs bg-cyan-600" />
                 <span>Pending Section ({Math.round((stats.awaitingSendToSection / stats.totalRecords) * 100 || 0)}%)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#006a4e]" />
                 <span>Completed ({Math.round((stats.completedRecords / stats.totalRecords) * 100 || 0)}%)</span>
               </div>
             </div>
@@ -258,10 +258,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       </div>
 
       {/* Recent Records or Empty State */}
-      <div className="bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+      <div className="bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] shadow-[0_2px_12px_rgba(0,70,48,0.05)] overflow-hidden">
+        <div className="px-5 py-3.5 bg-[#f8fbf9] dark:bg-[#0e1915] border-b border-[#dce6e0] dark:border-[#1f332a] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-slate-500" />
+            <FileText className="w-4 h-4 text-[#006a4e] dark:text-emerald-400" />
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
               Recent Volume Records
             </h2>
@@ -269,7 +269,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           {recentRecords.length > 0 && (
             <button
               onClick={() => onNavigate('all-records')}
-              className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+              className="text-xs font-medium text-[#006a4e] dark:text-emerald-400 hover:underline flex items-center gap-1"
             >
               <span>View All Records</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -279,7 +279,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
         {recentRecords.length === 0 ? (
           <div className="p-12 text-center flex flex-col items-center justify-center">
-            <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400 mb-3">
+            <div className="w-12 h-12 rounded-full bg-[#e8f5ef] dark:bg-[#15241e] flex items-center justify-center text-[#006a4e] dark:text-emerald-400 mb-3">
               <Database className="w-6 h-6" />
             </div>
             <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200">No records found</h3>
@@ -288,7 +288,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
             </p>
             <button
               onClick={() => onNavigate('new-entry')}
-              className="mt-4 flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-xs transition-colors"
+              className="mt-4 flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#006a4e] hover:bg-[#00523c] rounded-lg shadow-xs transition-colors"
             >
               <PlusCircle className="w-4 h-4" />
               <span>+ New Entry</span>
@@ -297,7 +297,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-semibold">
+              <thead className="bg-[#f4f8f6] dark:bg-[#0e1915] border-b border-[#dce6e0] dark:border-[#1f332a] text-slate-600 dark:text-slate-300 font-semibold">
                 <tr>
                   <th className="py-2.5 px-4 w-16">Sl No</th>
                   <th className="py-2.5 px-4">Case No</th>
@@ -305,18 +305,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
                   <th className="py-2.5 px-4">Draft Date</th>
                   <th className="py-2.5 px-4">Final Date</th>
                   <th className="py-2.5 px-4">Sent to Section</th>
+                  <th className="py-2.5 px-4">Result</th>
                   <th className="py-2.5 px-4">Remarks</th>
                   <th className="py-2.5 px-4">Justice Name</th>
                   <th className="py-2.5 px-4 text-center w-20">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-750 text-slate-700 dark:text-slate-200">
+              <tbody className="divide-y divide-[#ebf2ee] dark:divide-[#1a2b24] text-slate-700 dark:text-slate-200">
                 {recentRecords.map((r) => (
-                  <tr key={r.Id} className="hover:bg-slate-50/80 dark:hover:bg-slate-750/50 transition-colors">
+                  <tr key={r.Id} className="hover:bg-[#e8f5ef]/60 dark:hover:bg-[#152820] transition-colors">
                     <td className="py-2.5 px-4 font-mono font-medium text-slate-500 dark:text-slate-400">
                       {r.SerialNo}
                     </td>
-                    <td className="py-2.5 px-4 font-semibold text-blue-600 dark:text-blue-400">
+                    <td className="py-2.5 px-4 font-semibold text-[#006a4e] dark:text-emerald-400">
                       {r.CaseNo}
                     </td>
                     <td className="py-2.5 px-4 font-mono text-slate-600 dark:text-slate-300">
@@ -330,6 +331,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
                     </td>
                     <td className="py-2.5 px-4 font-mono text-slate-600 dark:text-slate-300">
                       {formatToDisplayDate(r.SendToSectionDate) || '—'}
+                    </td>
+                    <td className="py-2.5 px-4 font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                      {r.Result || '—'}
                     </td>
                     <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 max-w-xs truncate">
                       {r.Remarks || '—'}
@@ -358,9 +362,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           onClick={() => onNavigate('search')}
-          className="p-3.5 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer transition-colors flex items-center gap-3 shadow-xs"
+          className="p-3.5 bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] hover:border-[#006a4e] dark:hover:border-emerald-500 cursor-pointer transition-colors flex items-center gap-3 shadow-[0_2px_10px_rgba(0,70,48,0.04)]"
         >
-          <div className="p-2 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
+          <div className="p-2 rounded-lg bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#006a4e] dark:text-emerald-400">
             <Search className="w-5 h-5" />
           </div>
           <div>
@@ -371,9 +375,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
         <div
           onClick={() => onNavigate('import')}
-          className="p-3.5 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emerald-400 dark:hover:border-emerald-500 cursor-pointer transition-colors flex items-center gap-3 shadow-xs"
+          className="p-3.5 bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] hover:border-[#006a4e] dark:hover:border-emerald-500 cursor-pointer transition-colors flex items-center gap-3 shadow-[0_2px_10px_rgba(0,70,48,0.04)]"
         >
-          <div className="p-2 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+          <div className="p-2 rounded-lg bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#006a4e] dark:text-emerald-400">
             <Upload className="w-5 h-5" />
           </div>
           <div>
@@ -384,9 +388,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
         <div
           onClick={() => onNavigate('print')}
-          className="p-3.5 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 cursor-pointer transition-colors flex items-center gap-3 shadow-xs"
+          className="p-3.5 bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] hover:border-[#006a4e] dark:hover:border-emerald-500 cursor-pointer transition-colors flex items-center gap-3 shadow-[0_2px_10px_rgba(0,70,48,0.04)]"
         >
-          <div className="p-2 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+          <div className="p-2 rounded-lg bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#006a4e] dark:text-emerald-400">
             <Printer className="w-5 h-5" />
           </div>
           <div>
@@ -397,9 +401,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
 
         <div
           onClick={() => onNavigate('backup')}
-          className="p-3.5 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer transition-colors flex items-center gap-3 shadow-xs"
+          className="p-3.5 bg-white dark:bg-[#111d18] rounded-xl border border-[#dce6e0] dark:border-[#1f332a] hover:border-[#006a4e] dark:hover:border-emerald-500 cursor-pointer transition-colors flex items-center gap-3 shadow-[0_2px_10px_rgba(0,70,48,0.04)]"
         >
-          <div className="p-2 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
+          <div className="p-2 rounded-lg bg-[#e8f5ef] dark:bg-emerald-950/60 text-[#006a4e] dark:text-emerald-400">
             <Database className="w-5 h-5" />
           </div>
           <div>
